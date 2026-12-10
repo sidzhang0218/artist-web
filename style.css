@@ -27,13 +27,16 @@ footer{max-width:1600px;display:flex;align-items:center;justify-content:space-be
 .slides.is-sliding{position:relative;overflow:hidden}
 .slide.is-leaving{position:absolute;top:0;left:0;width:100%;pointer-events:none}
 
-/* Invisible edge click zones leave the painting center unobstructed. */
-.side-nav{position:absolute;top:0;height:clamp(340px,61vh,690px);width:min(24vw,280px);border:none;background:transparent;cursor:pointer;color:#333;display:grid;align-items:center;z-index:2;touch-action:pan-y}
-.side-prev{left:calc(50% - 50vw);justify-items:start;padding-left:24px}
-.side-next{right:calc(50% - 50vw);justify-items:end;padding-right:24px}
+/* The artwork's center divides the two viewport-wide click halves. */
+.side-nav{position:absolute;top:var(--side-top,0px);height:var(--side-height,clamp(340px,61vh,690px));width:var(--side-half-width,50vw);border:none;background:transparent;cursor:pointer;color:#333;display:grid;align-items:center;z-index:2;touch-action:pan-y}
+.side-prev{right:50%;justify-items:start;padding-left:24px}
+.side-next{left:50%;justify-items:end;padding-right:24px}
 .side-nav:disabled{visibility:hidden;pointer-events:none}
-.side-nav span{opacity:0;width:12px;height:12px;border-top:1px solid currentColor;border-right:1px solid currentColor;transform:rotate(45deg);transition:opacity .25s ease}
+.side-nav span{opacity:0;width:12px;height:12px;border-top:1px solid currentColor;border-right:1px solid currentColor;transform:rotate(45deg);transition:opacity .25s ease;pointer-events:none}
 .side-prev span{transform:rotate(-135deg)}
+/* A small center cutout preserves the existing YouTube play control. */
+.has-video .side-prev{clip-path:polygon(0 0,100% 0,100% calc(50% - 33px),calc(100% - 33px) calc(50% - 33px),calc(100% - 33px) calc(50% + 33px),100% calc(50% + 33px),100% 100%,0 100%)}
+.has-video .side-next{clip-path:polygon(0 0,100% 0,100% 100%,0 100%,0 calc(50% + 33px),33px calc(50% + 33px),33px calc(50% - 33px),0 calc(50% - 33px))}
 @media(hover:hover) and (pointer:fine){.side-nav:hover span,.side-nav:focus-visible span{opacity:1}}
-@media(max-width:650px){.side-nav{height:clamp(260px,51vh,520px);width:24vw}.side-prev{padding-left:12px}.side-next{padding-right:12px}}
+@media(max-width:650px){.side-nav{height:var(--side-height,clamp(260px,51vh,520px))}.side-prev{padding-left:12px}.side-next{padding-right:12px}}
 .slides{touch-action:pan-y}

@@ -77,6 +77,29 @@ function slideBetween(outgoing, incoming, direction, offset = 0) {
   });
 }
 const categorySlides = () => slides.filter(slide => slide.dataset.category === category);
+// Match the visible artwork (object-fit: contain), not the surrounding caption
+// or empty vertical letterbox. Both click zones span one half of the viewport.
+function updateSideZones() {
+  const stage = activeSlide?.querySelector('.image-stage');
+  if (!stage) return;
+  const image = stage.querySelector('img');
+  const height = stage.clientHeight;
+  const visibleHeight = image?.naturalWidth && image.naturalHeight && !image.hidden
+    ? Math.min(height, stage.clientWidth * image.naturalHeight / image.naturalWidth)
+    : height;
+  viewer.style.setProperty('--side-half-width', document.documentElement.clientWidth / 2 + 'px');
+  viewer.style.setProperty('--side-top', (height - visibleHeight) / 2 + 'px');
+  viewer.style.setProperty('--side-height', visibleHeight + 'px');
+  viewer.classList.toggle('has-video', category === 'videophotography');
+}
+window.addEventListener('resize', updateSideZones);
+viewer.addEventListener('load', event => {
+  if (activeSlide?.contains(event.target)) updateSideZones();
+}, true);
+viewer.addEventListener('error', event => {
+  if (activeSlide?.contains(event.target)) updateSideZones();
+}, true);
+
 function render(announce = true, direction = 0, offset = 0) {
   if (drag) clearDrag();
   stopTransition();
@@ -97,6 +120,7 @@ function render(announce = true, direction = 0, offset = 0) {
   next.disabled = index === list.length - 1;
   sideButtons[0].disabled = previous.disabled;
   sideButtons[1].disabled = next.disabled;
+  updateSideZones();
   viewer.setAttribute('aria-label', names[category]);
   document.querySelectorAll('[data-category]').forEach(link => {
     if (link.tagName !== 'A') return;
