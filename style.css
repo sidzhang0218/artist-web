@@ -52,3 +52,16 @@ footer{max-width:1600px;display:flex;align-items:center;justify-content:space-be
 .is-home{display:flex;flex-direction:column;min-height:100dvh}.is-home>.site-header,.is-home>footer{width:100%}.is-home #viewer{display:none}.is-home footer{margin-top:auto}
 .home-figure{display:none;margin:22px auto 0;width:fit-content;max-width:min(900px,calc(100% - 180px))}.is-home .home-figure{display:block}.home-figure img{display:block;max-width:100%;max-height:clamp(340px,61vh,690px);width:auto;height:auto}.home-figure figcaption{margin-top:25px;font-size:14px;font-weight:600;line-height:1.6;color:#777;text-align:center}.home-figure cite{font-style:normal}
 @media(max-width:650px){.home-figure{max-width:88%;margin-top:8px}.home-figure img{max-height:clamp(260px,51vh,520px)}.home-figure figcaption{margin-top:20px;font-size:12.25px}}
+/* Desktop thumbnail strip: a row of floating hairlines; the current work is the dark line.
+   Hovering a line hides it and opens that work's thumbnail in place, centred on the line. */
+@media(hover:hover) and (pointer:fine){
+.gallery-controls{margin-top:40px}
+.thumbs-track{align-items:center;gap:8px}
+.thumb,.thumb[aria-current]{position:relative;width:22px;height:60px;background:none;outline:0}
+.thumb::before{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:#d2d2d2;transition:opacity .25s,background-color .25s}
+.thumb[aria-current]::before{background:#1c1c1c}
+.thumb img,.thumb[aria-current] img{position:absolute;left:50%;top:50%;height:52px;width:auto;max-width:none;transform:translate(-50%,-50%) scale(.6);opacity:0;pointer-events:none;transition:opacity .35s ease,transform .35s ease}
+.thumb:is(:hover,:focus-visible){z-index:2}
+.thumb:is(:hover,:focus-visible)::before{opacity:0}
+.thumb:is(:hover,:focus-visible) img{opacity:1;transform:translate(-50%,-50%) scale(1)}
+}
