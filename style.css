@@ -76,3 +76,5 @@ footer{max-width:1600px;display:flex;align-items:center;justify-content:space-be
 
 .is-home .view-toggle,.is-home .nav-divider{display:none}
 @media(max-width:650px){.site-header{position:relative}.nav-divider{display:none}.view-toggle{position:absolute;top:34px;right:calc(6% - 7px);margin:0}}
+/* Video grid items follow the Archive: 16:9 frame at full column width with a round play button */
+.grid-video .grid-image{position:relative;height:auto}.grid-video .grid-image img{width:100%;max-height:none;aspect-ratio:16/9;object-fit:cover}.grid-play{position:absolute;left:50%;top:50%;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;background:rgba(0,0,0,.55);transition:opacity .65s}.grid-play::after{content:"";position:absolute;left:23px;top:18px;border-style:solid;border-width:11px 0 11px 18px;border-color:transparent transparent transparent white}.grid-item:is(.is-revealed,:focus-visible) .grid-play{opacity:0}@media(hover:hover) and (pointer:fine){.grid-item:hover .grid-play{opacity:0}}
