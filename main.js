@@ -359,3 +359,13 @@ document.addEventListener('scroll', () => {
   if (!finger || revealFrame) return;
   revealFrame = requestAnimationFrame(() => { revealFrame = 0; updateReveal(); });
 }, {passive: true});
+
+// Phones: the menu scrolls sideways; keep the current category in view.
+function showCurrentMenuItem() {
+  const nav = document.querySelector('.site-header nav'), current = nav?.querySelector('a[aria-current]');
+  if (!current || nav.scrollWidth <= nav.clientWidth) return;
+  const left = current.offsetLeft - nav.offsetLeft, right = left + current.offsetWidth;
+  if (left < nav.scrollLeft || right > nav.scrollLeft + nav.clientWidth - 44) nav.scrollTo({left: Math.max(0, right - nav.clientWidth + 60), behavior: 'smooth'});
+}
+window.addEventListener('hashchange', showCurrentMenuItem);
+showCurrentMenuItem();

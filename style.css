@@ -24,8 +24,8 @@ footer{max-width:1600px;display:flex;align-items:center;justify-content:space-be
 
 @media(max-width:650px){.selection-label{font-size:14px}.video-source{font-size:12.25px}}
 
-/* Phones: the menu is two rows of two (Painting, Sculpture / Video/Photography, Archive) at full size. */
-@media(max-width:650px){.site-header nav{display:grid;grid-template-columns:auto auto;justify-content:start;column-gap:28px;row-gap:2px}.site-header nav a{font-size:14px;white-space:nowrap;justify-self:start}}
+/* Phones: one row at full size that scrolls sideways to the screen edge, fading out on the right to show there is more. */
+@media(max-width:650px){.header-menu{width:100%;min-width:0}.site-header nav{flex:1;min-width:0;flex-wrap:nowrap;justify-content:flex-start;gap:22px;overflow-x:auto;margin-right:-6vw;padding-right:9vw;scrollbar-width:none;-webkit-overflow-scrolling:touch;-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 44px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 44px),transparent)}.site-header nav::-webkit-scrollbar{display:none}.site-header nav a{flex:none;font-size:14px;white-space:nowrap}}
 
 /* Keep outgoing artwork beside the incoming slide during navigation. */
 .slides.is-sliding{position:relative;overflow:hidden}
@@ -55,7 +55,7 @@ footer{max-width:1600px;display:flex;align-items:center;justify-content:space-be
 .thumb:focus-visible{outline:1px solid #202020;outline-offset:2px}
 .thumbs.is-dragging,.thumbs.is-dragging .thumb{cursor:grabbing}
 /* View toggle (top right of the artwork): one work at a time, or a grid of the whole category. */
-.nav-divider{width:1px;height:16px;background:#d0d0d0}.view-toggle{position:relative;margin:0 -7px 0 -6px;z-index:3;display:grid;place-items:center;width:28px;height:28px;padding:0;border:0;background:none;color:#a6a6a6;cursor:pointer;transition:color .2s}
+.header-menu{display:flex;align-items:center;gap:30px}.nav-divider{width:1px;height:16px;background:#d0d0d0}.view-toggle{position:relative;margin:0 -7px 0 -6px;z-index:3;display:grid;place-items:center;width:28px;height:28px;padding:0;border:0;background:none;color:#a6a6a6;cursor:pointer;transition:color .2s}
 .view-toggle:hover{color:#1c1c1c}.view-toggle:focus-visible{outline:1px solid #202020;outline-offset:1px}
 .view-toggle .icon-single,.grid-mode .view-toggle .icon-grid{display:none}.grid-mode .view-toggle .icon-single{display:block}
 .grid-view{display:none}

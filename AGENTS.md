@@ -30,4 +30,4 @@
 - `archive/index.html` is `noindex` (it is only the password page).
 
 ## Phone menu
-- On phones the header menu is two rows of two (Painting, Sculpture / Video/Photography, Archive) at 14px, via a CSS grid on `.site-header nav`.
+- On phones the header menu is one row at 14px that scrolls sideways to the screen edge with a fade on the right; `showCurrentMenuItem()` in `main.js` scrolls the current category into view. The divider and grid toggle sit beside the nav inside `.header-menu` (not inside the nav), so the scrolling nav never clips the toggle.
