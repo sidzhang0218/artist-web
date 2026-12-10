@@ -164,12 +164,16 @@ function updateThumbs(animate = false) {
 const gridItems = [...document.querySelectorAll('.grid-item')];
 const viewToggle = document.querySelector('.view-toggle');
 let gridMode = false;
-function setView(grid) {
+function setView(grid, rerender = true) {
   gridMode = grid;
   document.body.classList.toggle('grid-mode', grid);
   viewToggle.setAttribute('aria-label', grid ? 'Show one work at a time' : 'Show all works as a grid');
-  if (category) render(false);
+  if (category && rerender) render(false);
 }
+// Opening a category (or clicking it again) always starts with one large work; the grid is only shown on request.
+document.querySelectorAll('nav [data-category]').forEach(link => link.addEventListener('click', () => {
+  if (gridMode && link.getAttribute('href') === location.hash) { setView(false); scrollTo({top: 0}); }
+}));
 viewToggle.addEventListener('click', () => setView(!gridMode));
 for (const item of gridItems) item.addEventListener('click', () => {
   positions[category] = Number(item.dataset.index);
@@ -208,6 +212,7 @@ for (const button of thumbButtons) button.addEventListener('click', () => {
 function changeCategory() {
   const hash = location.hash.slice(1);
   category = categories.includes(hash) ? hash : null;
+  if (gridMode) setView(false, false);
   document.body.classList.toggle('is-home', !category);
   if (category) return render();
   // Home: no artwork is shown or downloaded until a category is chosen.

@@ -60,9 +60,9 @@ footer{max-width:1600px;display:flex;align-items:center;justify-content:space-be
 .grid-view{display:none}
 .grid-mode .view-toggle,.has-video .view-toggle{right:-7px}
 .grid-mode .slides,.grid-mode .gallery-controls,.grid-mode .side-nav{display:none}
-.grid-mode .grid-view{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:46px 34px;margin-top:6px;padding-bottom:20px}
+.grid-mode #viewer{width:min(90%,1440px)}.grid-mode .grid-view{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:81px 26px;margin-top:6px;padding-bottom:48px}
 .grid-item{position:relative;display:block;width:94%;margin:0 auto;font:inherit;padding:0;border:0;background:none;color:#777;cursor:pointer;text-align:center}.grid-item[hidden]{display:none}
-.grid-image{display:flex;align-items:center;justify-content:center;height:clamp(150px,16vw,230px)}
+.grid-image{display:flex;align-items:center;justify-content:center;height:clamp(150px,19.74vw,320px)}
 .grid-image img{display:block;max-width:100%;max-height:100%;object-fit:contain;transition:opacity .3s}
 .grid-item:focus-visible{outline:1px solid #202020;outline-offset:6px}
 .grid-caption{display:block;margin-top:10px;color:#222;font-size:14px;font-weight:600;line-height:1.6}.grid-caption strong{font-weight:700}
@@ -73,4 +73,4 @@ footer{max-width:1600px;display:flex;align-items:center;justify-content:space-be
 @media(prefers-reduced-motion:reduce){.grid-image img,.grid-caption{transition:none!important}}
 /* Desktop: header, artwork, caption, line navigation and footer fit in one screen. */
 @media(min-width:651px){.image-stage{height:clamp(260px,calc(100dvh - 396px),690px)}footer{padding-top:24px;padding-bottom:24px}}
-@media(max-width:650px){.thumbs-track{gap:2px}.view-toggle{position:static;margin:0 -7px 6px auto}.grid-mode .grid-view{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 18px}.grid-image{height:clamp(110px,34vw,190px)}.grid-caption{font-size:12px;line-height:1.5}}
+@media(max-width:650px){.thumbs-track{gap:2px}.view-toggle{position:static;margin:0 -7px 6px auto}.grid-mode #viewer{width:88%}.grid-mode .grid-view{grid-template-columns:1fr;gap:26px}.grid-item{margin-bottom:44px}.grid-image{height:auto}.grid-image img{width:100%;max-height:none}.grid-caption{font-size:14px;line-height:1.6}}
