@@ -102,6 +102,8 @@ function fitCaptions(stageWidth, stageHeight) {
       ? Math.min(stageWidth, stageHeight * image.naturalWidth / image.naturalHeight)
       : stageWidth;
     caption.style.maxWidth = Math.round(Math.max(width, Math.min(stageWidth, 280))) + 'px';
+    // The view toggle sits at the top-right corner of the visible artwork.
+    if (slide === activeSlide) viewer.style.setProperty('--art-inset', Math.max(0, (stageWidth - width) / 2) + 'px');
   }
 }
 window.addEventListener('resize', updateSideZones);
@@ -143,6 +145,7 @@ function render(announce = true, direction = 0, offset = 0) {
 const thumbButtons = [...document.querySelectorAll('.thumb')];
 const thumbStrip = document.querySelector('.thumbs');
 function updateThumbs(animate = false) {
+  for (const item of gridItems) item.hidden = item.dataset.grid !== category;
   let current = null;
   for (const button of thumbButtons) {
     button.hidden = button.dataset.thumb !== category;
@@ -156,6 +159,23 @@ function updateThumbs(animate = false) {
     behavior: animate && !reducedMotion.matches ? 'smooth' : 'auto'
   });
 }
+// View toggle: one work at a time, or a grid of the whole category.
+// Choosing a work in the grid opens it in the single view.
+const gridItems = [...document.querySelectorAll('.grid-item')];
+const viewButtons = [...document.querySelectorAll('.view-toggle button')];
+let gridMode = false;
+function setView(grid) {
+  gridMode = grid;
+  document.body.classList.toggle('grid-mode', grid);
+  for (const button of viewButtons) button.setAttribute('aria-pressed', String((button.dataset.view === 'grid') === grid));
+  if (category) render(false);
+}
+for (const button of viewButtons) button.addEventListener('click', () => setView(button.dataset.view === 'grid'));
+for (const item of gridItems) item.addEventListener('click', () => {
+  positions[category] = Number(item.dataset.index);
+  setView(false);
+  scrollTo({top: 0});
+});
 // Desktop: the mouse wheel and a click-drag scroll the strip sideways (trackpads do natively).
 thumbStrip.addEventListener('wheel', event => {
   if (Math.abs(event.deltaX) > Math.abs(event.deltaY)) return;
@@ -198,7 +218,7 @@ function changeCategory() {
   document.querySelectorAll('nav [data-category]').forEach(link => link.removeAttribute('aria-current'));
 }
 function move(direction, offset = 0) {
-  if (!category) return;
+  if (!category || gridMode) return;
   const proposed = positions[category] + direction;
   if (proposed < 0 || proposed >= categorySlides().length) return;
   positions[category] = proposed;
@@ -253,7 +273,7 @@ function suppressSwipeClick() {
   swipeTimer = setTimeout(() => { swipeClickSuppressed = false; }, 300);
 }
 viewer.addEventListener('touchstart', event => {
-  if (event.touches.length !== 1 || event.target.closest('.gallery-controls')) {
+  if (event.touches.length !== 1 || gridMode || event.target.closest('.gallery-controls, .view-toggle')) {
     if (drag) clearDrag();
     return;
   }

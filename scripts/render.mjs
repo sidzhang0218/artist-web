@@ -16,15 +16,19 @@ const slides = works.map((work,i) => {
   const year=esc(work.year), image=esc(work.image), label=title+', '+year;
   return `<article class="slide" data-category="${category}" data-year="${year}" aria-roledescription="slide" aria-label="${label}" hidden><div class="image-stage"><img src="${image}"${srcset(work.image)} alt="${label}" loading="lazy" decoding="async"></div><div class="caption"><div><h2>${title}</h2>${work.details?'<p>'+esc(work.details)+'</p>':''}</div><span class="art-year">${year}</span></div></article>`;
 }).join('');
-// Thumbnail strip: one button per work; main.js shows the current category's buttons.
-const thumbFiles = existsSync(new URL('assets/artworks/web/thumbs.json', root)) ? JSON.parse(await readFile(new URL('assets/artworks/web/thumbs.json', root), 'utf8')) : {};
+// Line navigation under each artwork (one hairline per work) and the grid view.
+// main.js shows only the current category's items.
 const counts = {};
-const thumbs = works.map(work => {
-  const index = counts[work.category] = (counts[work.category] ?? -1) + 1;
-  const [src, w, h] = work.youtubeId ? ['https://i.ytimg.com/vi/'+work.youtubeId+'/mqdefault.jpg', 320, 180] : thumbFiles[work.image] ?? [work.image, 4, 3];
-  return `<button class="thumb" type="button" data-thumb="${esc(work.category)}" data-index="${index}" aria-label="${esc(work.title)}, ${esc(work.year)}" hidden><img src="${esc(src)}" alt="" width="${w}" height="${h}" loading="lazy" decoding="async"></button>`;
+const indexed = works.map(work => ({work, index: counts[work.category] = (counts[work.category] ?? -1) + 1}));
+const thumbs = indexed.map(({work, index}) => `<button class="thumb" type="button" data-thumb="${esc(work.category)}" data-index="${index}" aria-label="${esc(work.title)}, ${esc(work.year)}" hidden></button>`).join('');
+const gridSizes = '(max-width: 650px) 44vw, 300px';
+const grid = indexed.map(({work, index}) => {
+  const image = work.youtubeId
+    ? `<img src="https://i.ytimg.com/vi/${esc(work.youtubeId)}/mqdefault.jpg" alt="" loading="lazy" decoding="async">`
+    : `<img src="${esc(work.image)}"${srcset(work.image).replace(/sizes="[^"]*"/, 'sizes="'+gridSizes+'"')} alt="" loading="lazy" decoding="async">`;
+  return `<button class="grid-item" type="button" data-grid="${esc(work.category)}" data-index="${index}" hidden><span class="grid-image">${image}</span><span class="grid-caption"><span class="grid-title">${esc(work.title)}</span>, ${esc(work.year)}</span></button>`;
 }).join('');
 const home = JSON.parse(await readFile(new URL('src/home.json', root), 'utf8'));
 const homeFigure = `<figure class="home-figure"><img src="${esc(home.image)}"${srcset(home.image)} alt="${esc(home.alt)}" fetchpriority="high" decoding="async"><figcaption><cite>${esc(home.title)}</cite>, ${esc(home.year)} ${esc(home.note)}</figcaption></figure>`;
-await writeFile(new URL('index.html',root),template.replace('<!-- HOME -->',()=>homeFigure).replace('<!-- WORKS -->',()=>slides).replace('<!-- THUMBS -->',()=>thumbs));
+await writeFile(new URL('index.html',root),template.replace('<!-- HOME -->',()=>homeFigure).replace('<!-- WORKS -->',()=>slides).replace('<!-- THUMBS -->',()=>thumbs).replace('<!-- GRID -->',()=>grid));
 console.log('Generated public index:',works.length,'works');
