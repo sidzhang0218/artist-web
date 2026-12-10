@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Painting, sculpture, and video/photography by Sid Zhang."><title>Sid Zhang</title><link rel="stylesheet" href="./style.css?v=gallery-interaction-20261210"><style>
+#archive-dialog{width:min(330px,90vw);border:0;padding:20px;background:white;color:#222}
+#archive-dialog::backdrop{background:#0005}
+#archive-dialog iframe{display:block;width:100%;height:135px;border:0}
+#archive-dialog button{position:absolute;right:8px;top:6px;background:none;border:none;font-size:20px;cursor:pointer}
+#archive-dialog.expanded{inset:0;width:100%;height:100dvh;max-width:none;max-height:none;margin:0;padding:0}
+#archive-dialog.expanded iframe{height:100%}
+</style></head><body>
+<header class="site-header"><a class="wordmark" href="/">Sid Zhang<span class="selection-label">Selected works</span></a><nav aria-label="Artwork categories"><a href="#painting" data-category="painting" aria-current="page">Painting</a><a href="#sculpture" data-category="sculpture">Sculpture</a><a href="#videophotography" data-category="videophotography">Video/Photography</a><a id="archive-entry" href="/archive/">Archive</a></nav></header>
+<main id="viewer" aria-label="Painting" aria-roledescription="carousel"><h1 class="sr-only">Sid Zhang — selected work</h1><div class="slides"><!-- WORKS --></div><div class="gallery-controls"><button id="previous" class="arrow-button" aria-label="Previous work" disabled><span class="arrow arrow-left" aria-hidden="true"></span></button><span id="counter" aria-hidden="true">01 / 14</span><button id="next" class="arrow-button" aria-label="Next work"><span class="arrow" aria-hidden="true"></span></button></div><p id="announcement" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></p></main><footer><a href="mailto:sidzhang0218@gmail.com">sidzhang0218@gmail.com</a><span>© <span id="year">2026</span> <a href="/">Sid Zhang</a></span></footer><script type="module" src="./main.js?v=gallery-interaction-20261210"></script><dialog id="archive-dialog" aria-label="Archive"><button aria-label="Close">×</button><iframe title="Archive"></iframe></dialog>
+<script>
+const entry=document.querySelector('#archive-entry');
+const dialog=document.querySelector('#archive-dialog');
+const archiveFrame=dialog.querySelector('iframe');
+let observer;
+archiveFrame.addEventListener('load',()=>{
+  const doc=archiveFrame.contentDocument;
+  const main=doc?.querySelector('main');
+  if(!main) return;
+  main.style.margin='0';
+  const label=main.querySelector('label');
+  if(label?.firstChild?.nodeType===Node.TEXT_NODE) label.firstChild.textContent='Archive · Password';
+  observer=new MutationObserver(()=>dialog.classList.toggle('expanded',main.hidden));
+  observer.observe(main,{attributes:true,attributeFilter:['hidden']});
+  main.querySelector('input')?.focus();
+});
+entry.addEventListener('click',event=>{
+  if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey) return;
+  event.preventDefault();
+  dialog.showModal();
+  archiveFrame.src=entry.href;
+});
+dialog.querySelector('button').onclick=()=>dialog.close();
+dialog.addEventListener('close',()=>{
+  observer?.disconnect();
+  archiveFrame.removeAttribute('src');
+  dialog.classList.remove('expanded');
+});
+</script></body></html>
