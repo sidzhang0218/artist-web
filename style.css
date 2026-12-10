@@ -22,3 +22,7 @@ footer{max-width:1600px;display:flex;align-items:center;justify-content:space-be
 @media(max-width:650px){.selection-label{font-size:14px}.video-source{font-size:12.25px}}
 
 @media(max-width:380px){nav{gap:12px;flex-wrap:wrap;justify-content:flex-start;column-gap:20px;row-gap:5px}}
+
+/* Keep outgoing artwork beside the incoming slide during navigation. */
+.slides.is-sliding{position:relative;overflow:hidden}
+.slide.is-leaving{position:absolute;top:0;left:0;width:100%;pointer-events:none}
