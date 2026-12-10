@@ -4,7 +4,13 @@
 @font-face{font-family:Portfolio Sans;src:url('/assets/fonts/OpenSans-Bold.woff2') format('woff2');font-weight:700;font-display:swap}
 @font-face{font-family:Portfolio Sans;src:url('/assets/fonts/OpenSans-Semibold.woff2') format('woff2');font-weight:600;font-display:swap}
 *{box-sizing:border-box}body{margin:0;background:#fff;color:#202020;font:700 16px 'Portfolio Sans',Arial,sans-serif;font-synthesis:none;-webkit-font-smoothing:antialiased}
-main{min-height:100dvh;display:grid;place-items:center;padding:32px 24px}
+body{display:flex;flex-direction:column;min-height:100dvh}a{color:inherit;text-decoration:none}
+.site-header{display:flex;align-items:center;justify-content:space-between;gap:30px;padding:48px 5% 40px;width:100%;max-width:1600px;margin:0 auto}
+.wordmark{font-size:28px;letter-spacing:-.6px;font-weight:600;white-space:nowrap}
+.site-header nav{display:flex;gap:30px;align-items:center}.site-header nav a{font-size:15.75px;color:#777;padding:8px 0;transition:color .2s}
+.site-header nav a:hover,.site-header nav a[aria-current]{color:#171717}.site-header nav a[aria-current]{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:7px}
+@media(max-width:650px){.site-header{padding:28px 6% 26px;flex-wrap:wrap;gap:23px}.site-header nav{width:100%;justify-content:space-between;gap:14px}.site-header nav a{font-size:14px}}
+main{flex:1;display:grid;place-items:center;padding:32px 24px 18vh}
 form{width:min(300px,100%);padding-top:36px;text-align:center}
 h1{margin:0 0 30px;font-size:28px;font-weight:600;letter-spacing:-.6px}
 .field{display:flex;align-items:center;border-bottom:1px solid #d8d8d8;transition:border-color .25s}
@@ -21,7 +27,7 @@ iframe{width:100%;height:100dvh;border:0;display:block}[hidden]{display:none!imp
 @keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
 @media(prefers-reduced-motion:reduce){.field.error{animation:none}button{transition:none}}
 </style>
-<main><form><h1 class="sr-only">Archive</h1><div class="field"><label class="sr-only" for="code">Password</label><input id="code" type="password" name="code" inputmode="numeric" placeholder="Password" required autofocus autocomplete="current-password"><button aria-label="Enter archive"><svg width="22" height="14" viewBox="0 0 22 14" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M1 7h19M14 1.5 20 7l-6 5.5"/></svg></button></div><p role="status" aria-live="polite"></p></form></main>
+<header class="site-header"><a class="wordmark" href="/">Sid Zhang</a><nav aria-label="Artwork categories"><a href="/#painting">Painting</a><a href="/#sculpture">Sculpture</a><a href="/#videophotography">Video/Photography</a><a href="/archive/" aria-current="page">Archive</a></nav></header><main><form><h1 class="sr-only">Archive</h1><div class="field"><label class="sr-only" for="code">Password</label><input id="code" type="password" name="code" inputmode="numeric" placeholder="Password" required autofocus autocomplete="current-password"><button aria-label="Enter archive"><svg width="22" height="14" viewBox="0 0 22 14" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M1 7h19M14 1.5 20 7l-6 5.5"/></svg></button></div><p role="status" aria-live="polite"></p></form></main>
 <iframe hidden title="Studio Archive"></iframe>
 <script>
 const form=document.querySelector('form'), message=document.querySelector('[role=status]'), field=form.querySelector('.field');
@@ -36,7 +42,7 @@ form.onsubmit=async event=>{
     const frame=document.querySelector('iframe');
     frame.srcdoc=await response.text();
     frame.hidden=false;
-    document.querySelector('main').hidden=true;
+    document.querySelector('main').hidden=true;document.querySelector('header').hidden=true;
     form.reset();
   } catch(error){message.textContent=error instanceof TypeError?'Could not open the archive.':error.message;message.classList.add('error');void field.offsetWidth;field.classList.add('error');form.code.select()}
   finally{form.querySelector('button').disabled=false}
