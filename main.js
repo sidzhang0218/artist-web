@@ -125,7 +125,7 @@ function render(announce = true, direction = 0, offset = 0) {
     const neighborImage = neighbor?.querySelector('img');
     if (neighborImage) neighborImage.loading = 'eager';
   }
-  updateThumbs();
+  updateThumbs(!!direction);
   sideButtons[0].disabled = index === 0;
   sideButtons[1].disabled = index === list.length - 1;
   updateSideZones();
@@ -142,7 +142,7 @@ function render(announce = true, direction = 0, offset = 0) {
 // and scrolled into the middle of the strip (horizontal only, never the page).
 const thumbButtons = [...document.querySelectorAll('.thumb')];
 const thumbStrip = document.querySelector('.thumbs');
-function updateThumbs() {
+function updateThumbs(animate = false) {
   let current = null;
   for (const button of thumbButtons) {
     button.hidden = button.dataset.thumb !== category;
@@ -150,15 +150,15 @@ function updateThumbs() {
     if (on) { button.setAttribute('aria-current', 'true'); current = button; }
     else button.removeAttribute('aria-current');
   }
-  if (current && thumbStrip.scrollWidth > thumbStrip.clientWidth) {
-    const left = current.offsetLeft - (thumbStrip.clientWidth - current.offsetWidth) / 2;
-    thumbStrip.scrollTo({left, behavior: reducedMotion.matches ? 'auto' : 'smooth'});
-  }
+  // The current thumbnail always sits centred under the artwork; the strip slides with it.
+  if (current) thumbStrip.scrollTo({
+    left: current.offsetLeft + current.offsetWidth / 2 - thumbStrip.clientWidth / 2,
+    behavior: animate && !reducedMotion.matches ? 'smooth' : 'auto'
+  });
 }
-// Desktop: when the strip is wider than the window, the mouse wheel and a click-drag
-// scroll it sideways (trackpads already scroll it natively).
+// Desktop: the mouse wheel and a click-drag scroll the strip sideways (trackpads do natively).
 thumbStrip.addEventListener('wheel', event => {
-  if (thumbStrip.scrollWidth <= thumbStrip.clientWidth || Math.abs(event.deltaX) > Math.abs(event.deltaY)) return;
+  if (Math.abs(event.deltaX) > Math.abs(event.deltaY)) return;
   event.preventDefault();
   thumbStrip.scrollLeft += event.deltaY;
 }, {passive: false});
