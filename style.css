@@ -66,8 +66,11 @@ footer{max-width:1600px;display:flex;align-items:center;justify-content:space-be
 .grid-image img{display:block;max-width:100%;max-height:100%;object-fit:contain;transition:opacity .3s}
 .grid-item:focus-visible{outline:1px solid #202020;outline-offset:6px}
 .grid-caption{display:block;margin-top:10px;color:#222;font-size:14px;font-weight:600;line-height:1.6}.grid-caption strong{font-weight:700}
-@media(hover:hover) and (pointer:fine){.grid-caption{position:absolute;z-index:1;inset:0;margin:0;display:grid;place-content:center;padding:0 4%;pointer-events:none;opacity:0;transition:opacity .65s cubic-bezier(.4,0,.2,1)}.grid-image img{transition:opacity .65s cubic-bezier(.4,0,.2,1),filter .65s cubic-bezier(.4,0,.2,1)}.grid-item:is(:hover,:focus-visible) img{opacity:.07;filter:blur(4px)}.grid-item:is(:hover,:focus-visible) .grid-caption{opacity:1}}
+.grid-item{-webkit-touch-callout:none;touch-action:pan-y pinch-zoom}.grid-item img{-webkit-user-select:none;user-select:none}
+.grid-caption{position:absolute;z-index:1;inset:0;margin:0;display:grid;place-content:center;padding:0 4%;pointer-events:none;opacity:0;transition:opacity .65s cubic-bezier(.4,0,.2,1)}.grid-image img{transition:opacity .65s cubic-bezier(.4,0,.2,1),filter .65s cubic-bezier(.4,0,.2,1)}
+.grid-item:is(.is-revealed,:focus-visible) img{opacity:.07;filter:blur(4px)}.grid-item:is(.is-revealed,:focus-visible) .grid-caption{opacity:1}
+@media(hover:hover) and (pointer:fine){.grid-item:hover img{opacity:.07;filter:blur(4px)}.grid-item:hover .grid-caption{opacity:1}}
 @media(prefers-reduced-motion:reduce){.grid-image img,.grid-caption{transition:none!important}}
 /* Desktop: header, artwork, caption, line navigation and footer fit in one screen. */
 @media(min-width:651px){.image-stage{height:clamp(260px,calc(100dvh - 396px),690px)}footer{padding-top:24px;padding-bottom:24px}}
-@media(max-width:650px){.thumbs-track{gap:2px}.view-toggle{position:static;margin:0 -7px 6px auto}.grid-mode .grid-view{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 18px}.grid-image{height:clamp(110px,34vw,190px)}.grid-caption{font-size:13px}}
+@media(max-width:650px){.thumbs-track{gap:2px}.view-toggle{position:static;margin:0 -7px 6px auto}.grid-mode .grid-view{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 18px}.grid-image{height:clamp(110px,34vw,190px)}.grid-caption{font-size:12px;line-height:1.5}}

@@ -327,3 +327,35 @@ viewer.addEventListener('click', event => {
 },true);
 changeCategory();
 document.querySelector('#year').textContent = new Date().getFullYear();
+
+// Grid captions (as in the Archive): shown on hover, or on touch screens while a finger rests on the artwork.
+const gridView = document.querySelector('.grid-view');
+let pressedItem = null, finger = null, revealFrame = 0;
+function clearReveal() { pressedItem?.classList.remove('is-revealed'); pressedItem = null; }
+function updateReveal() {
+  if (!finger || !gridMode) { clearReveal(); return; }
+  const item = document.elementFromPoint(finger.x, finger.y)?.closest('.grid-item');
+  let target = null;
+  if (item && gridView.contains(item)) {
+    const r = item.querySelector('img').getBoundingClientRect();
+    if (finger.x >= r.left + r.width * .12 && finger.x <= r.right - r.width * .12 && finger.y >= r.top + r.height * .12 && finger.y <= r.bottom - r.height * .12) target = item;
+  }
+  if (target === pressedItem) return;
+  clearReveal();
+  pressedItem = target;
+  pressedItem?.classList.add('is-revealed');
+}
+function trackFinger(event) {
+  if (event.touches.length !== 1) { finger = null; clearReveal(); return; }
+  finger = {x: event.touches[0].clientX, y: event.touches[0].clientY};
+  updateReveal();
+}
+function endReveal() { finger = null; clearReveal(); }
+gridView.addEventListener('touchstart', trackFinger, {passive: true});
+document.addEventListener('touchmove', event => { if (finger) trackFinger(event); }, {passive: true});
+document.addEventListener('touchend', endReveal, {passive: true});
+document.addEventListener('touchcancel', endReveal, {passive: true});
+document.addEventListener('scroll', () => {
+  if (!finger || revealFrame) return;
+  revealFrame = requestAnimationFrame(() => { revealFrame = 0; updateReveal(); });
+}, {passive: true});
