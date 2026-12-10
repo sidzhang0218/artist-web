@@ -23,8 +23,6 @@ const categories = ['painting', 'sculpture', 'videophotography'];
 const names = {painting: 'Painting', sculpture: 'Sculpture', videophotography: 'Video/Photography'};
 const positions = {painting: 0, sculpture: 0, videophotography: 0};
 const viewer = document.querySelector('#viewer');
-const previous = document.querySelector('#previous');
-const next = document.querySelector('#next');
 let category = 'painting';
 let activeSlide = null;
 let transition = null;
@@ -116,10 +114,8 @@ function render(announce = true, direction = 0, offset = 0) {
     if (neighborImage) neighborImage.loading = 'eager';
   }
   document.querySelector('#counter').textContent = `${String(index + 1).padStart(2, '0')} / ${String(list.length).padStart(2, '0')}`;
-  previous.disabled = index === 0;
-  next.disabled = index === list.length - 1;
-  sideButtons[0].disabled = previous.disabled;
-  sideButtons[1].disabled = next.disabled;
+  sideButtons[0].disabled = index === 0;
+  sideButtons[1].disabled = index === list.length - 1;
   updateSideZones();
   viewer.setAttribute('aria-label', names[category]);
   document.querySelectorAll('[data-category]').forEach(link => {
@@ -141,8 +137,6 @@ function move(direction, offset = 0) {
   positions[category] = proposed;
   render(true, direction, offset);
 }
-previous.addEventListener('click', () => move(-1));
-next.addEventListener('click', () => move(1));
 window.addEventListener('hashchange', changeCategory);
 document.addEventListener('keydown', event => {
   if (event.altKey || event.ctrlKey || event.metaKey || /INPUT|TEXTAREA|SELECT/.test(event.target.tagName)) return;
