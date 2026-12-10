@@ -31,7 +31,7 @@ form.onsubmit=async event=>{
   message.textContent='Opening…';
   message.classList.remove('error');field.classList.remove('error');
   try {
-    const response=await fetch('https://sid-zhang-studio-archive.sprychili16.chatgpt.site/',{method:'POST',body:new URLSearchParams(new FormData(form)),credentials:'omit',cache:'no-store'});
+    const response=await fetch('https://sidzhang-archive.sidzhang.workers.dev/',{method:'POST',body:new URLSearchParams(new FormData(form)),credentials:'omit',cache:'no-store'});
     if(!response.ok) throw new Error(response.status===403?'Incorrect password.':response.status===429?'Try again in five minutes.':'Could not open the archive.');
     const frame=document.querySelector('iframe');
     frame.srcdoc=await response.text();
