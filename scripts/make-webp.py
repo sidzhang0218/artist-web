@@ -1,7 +1,7 @@
 """Create responsive WebP copies of public artwork images.
 
 Run: python3 scripts/make-webp.py  (requires Pillow). Existing copies are kept.
-Output: assets/artworks/web/<name>-<width>.webp plus manifest.json, read by scripts/render.mjs.
+Output: assets/artworks/web/<name>-<width>.webp plus manifest.json and sizes.json, read by scripts/render.mjs.
 """
 import json, pathlib
 from PIL import Image, ImageOps
@@ -11,6 +11,7 @@ root = pathlib.Path(__file__).resolve().parent.parent
 out = root / 'assets/artworks/web'
 out.mkdir(parents=True, exist_ok=True)
 manifest = {}
+sizes = {}  # original pixel size of each image, for the proportional boxes under artworks
 works = json.loads((root / 'src/works.json').read_text())
 works.append(json.loads((root / 'src/home.json').read_text()))  # home page image
 for work in works:
@@ -23,6 +24,7 @@ for work in works:
         picture = ImageOps.exif_transpose(original)
         if picture.mode not in ('RGB', 'RGBA'):
             picture = picture.convert('RGBA' if 'A' in picture.getbands() else 'RGB')
+        sizes[image] = [picture.width, picture.height]
         widths = sorted({min(width, picture.width) for width in WIDTHS})
         manifest[image] = [[f'./{out.relative_to(root).as_posix()}/{source.stem}-{width}.webp', width] for width in widths]
         for width in widths:
@@ -33,3 +35,4 @@ for work in works:
             copy.save(target, 'WEBP', quality=82, method=6, icc_profile=icc)
             print(target.relative_to(root))
 (out / 'manifest.json').write_text(json.dumps(manifest, indent=1) + '\n')
+(out / 'sizes.json').write_text(json.dumps(sizes, indent=1) + '\n')

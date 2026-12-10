@@ -159,18 +159,18 @@ function updateThumbs(animate = false) {
     behavior: animate && !reducedMotion.matches ? 'smooth' : 'auto'
   });
 }
-// View toggle: one work at a time, or a grid of the whole category.
+// View toggle (one icon): one work at a time <-> a grid of the whole category.
 // Choosing a work in the grid opens it in the single view.
 const gridItems = [...document.querySelectorAll('.grid-item')];
-const viewButtons = [...document.querySelectorAll('.view-toggle button')];
+const viewToggle = document.querySelector('.view-toggle');
 let gridMode = false;
 function setView(grid) {
   gridMode = grid;
   document.body.classList.toggle('grid-mode', grid);
-  for (const button of viewButtons) button.setAttribute('aria-pressed', String((button.dataset.view === 'grid') === grid));
+  viewToggle.setAttribute('aria-label', grid ? 'Show one work at a time' : 'Show all works as a grid');
   if (category) render(false);
 }
-for (const button of viewButtons) button.addEventListener('click', () => setView(button.dataset.view === 'grid'));
+viewToggle.addEventListener('click', () => setView(!gridMode));
 for (const item of gridItems) item.addEventListener('click', () => {
   positions[category] = Number(item.dataset.index);
   setView(false);

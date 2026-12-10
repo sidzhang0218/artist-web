@@ -16,11 +16,14 @@ const slides = works.map((work,i) => {
   const year=esc(work.year), image=esc(work.image), label=title+', '+year;
   return `<article class="slide" data-category="${category}" data-year="${year}" aria-roledescription="slide" aria-label="${label}" hidden><div class="image-stage"><img src="${image}"${srcset(work.image)} alt="${label}" loading="lazy" decoding="async"></div><div class="caption"><div><h2>${title}</h2>${work.details?'<p>'+esc(work.details)+'</p>':''}</div><span class="art-year">${year}</span></div></article>`;
 }).join('');
-// Line navigation under each artwork (one hairline per work) and the grid view.
+// Box navigation under each artwork (one small grey box per work) and the grid view.
 // main.js shows only the current category's items.
 const counts = {};
 const indexed = works.map(work => ({work, index: counts[work.category] = (counts[work.category] ?? -1) + 1}));
-const thumbs = indexed.map(({work, index}) => `<button class="thumb" type="button" data-thumb="${esc(work.category)}" data-index="${index}" aria-label="${esc(work.title)}, ${esc(work.year)}" hidden></button>`).join('');
+// Each work is a small grey box with the artwork's own proportions (videos 16:9).
+const sizes = existsSync(new URL('assets/artworks/web/sizes.json', root)) ? JSON.parse(await readFile(new URL('assets/artworks/web/sizes.json', root), 'utf8')) : {};
+const ratio = work => { const [w, h] = work.youtubeId ? [16, 9] : sizes[work.image] ?? [4, 3]; return Math.min(2.4, Math.max(.45, w / h)).toFixed(3); };
+const thumbs = indexed.map(({work, index}) => `<button class="thumb" type="button" style="--r:${ratio(work)}" data-thumb="${esc(work.category)}" data-index="${index}" aria-label="${esc(work.title)}, ${esc(work.year)}" hidden></button>`).join('');
 const gridSizes = '(max-width: 650px) 44vw, 300px';
 const grid = indexed.map(({work, index}) => {
   const image = work.youtubeId
