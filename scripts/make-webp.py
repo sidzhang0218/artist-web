@@ -1,0 +1,33 @@
+"""Create responsive WebP copies of public artwork images.
+
+Run: python3 scripts/make-webp.py  (requires Pillow). Existing copies are kept.
+Output: assets/artworks/web/<name>-<width>.webp plus manifest.json, read by scripts/render.mjs.
+"""
+import json, pathlib
+from PIL import Image, ImageOps
+
+WIDTHS = (800, 1200, 1600)
+root = pathlib.Path(__file__).resolve().parent.parent
+out = root / 'assets/artworks/web'
+out.mkdir(parents=True, exist_ok=True)
+manifest = {}
+for work in json.loads((root / 'src/works.json').read_text()):
+    image = work.get('image')
+    if not image:
+        continue
+    source = root / image.removeprefix('./')
+    with Image.open(source) as original:
+        icc = original.info.get('icc_profile')
+        picture = ImageOps.exif_transpose(original)
+        if picture.mode not in ('RGB', 'RGBA'):
+            picture = picture.convert('RGBA' if 'A' in picture.getbands() else 'RGB')
+        widths = sorted({min(width, picture.width) for width in WIDTHS})
+        manifest[image] = [[f'./assets/artworks/web/{source.stem}-{width}.webp', width] for width in widths]
+        for width in widths:
+            target = out / f'{source.stem}-{width}.webp'
+            if target.exists():
+                continue
+            copy = picture if picture.width <= width else picture.resize((width, round(picture.height * width / picture.width)), Image.LANCZOS)
+            copy.save(target, 'WEBP', quality=82, method=6, icc_profile=icc)
+            print(target.relative_to(root))
+(out / 'manifest.json').write_text(json.dumps(manifest, indent=1) + '\n')

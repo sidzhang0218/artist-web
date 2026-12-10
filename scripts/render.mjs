@@ -1,7 +1,11 @@
 import { readFile, writeFile } from 'node:fs/promises';
+import { existsSync } from 'node:fs';
 const root = new URL('../', import.meta.url);
 const works = JSON.parse(await readFile(new URL('src/works.json', root), 'utf8'));
 const template = await readFile(new URL('src/index.template.html', root), 'utf8');
+// Responsive WebP copies come from scripts/make-webp.py; the original stays as fallback.
+const variants = existsSync(new URL('assets/artworks/web/manifest.json', root)) ? JSON.parse(await readFile(new URL('assets/artworks/web/manifest.json', root), 'utf8')) : {};
+const srcset = image => variants[image]?.length ? ` srcset="${variants[image].map(([file,w])=>file+' '+w+'w').join(', ')}" sizes="(max-width: 650px) 88vw, min(900px, calc(100vw - 180px))"` : '';
 const esc = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const slides = works.map((work,i) => {
   const title = esc(work.title), category=esc(work.category);
@@ -10,7 +14,7 @@ const slides = works.map((work,i) => {
     return `<article class="slide video-slide" data-category="${category}" aria-roledescription="slide" aria-label="${title}" hidden><div class="image-stage video-stage"><a class="video-link" href="${esc(watchUrl)}" target="_blank" rel="noopener noreferrer"><img class="video-thumbnail" src="https://i.ytimg.com/vi/${id}/maxresdefault.jpg" data-fallback="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="YouTube thumbnail for ${title}" loading="lazy" decoding="async" width="1280" height="720"><span class="thumbnail-fallback" aria-hidden="true">${title}</span><span class="play-button" aria-hidden="true"><span class="play-icon"></span></span><span class="sr-only">Watch ${title} on YouTube (opens in a new tab)</span></a></div><div class="caption"><h2>${title}</h2><span class="video-source">YouTube ↗</span></div></article>`;
   }
   const year=esc(work.year), image=esc(work.image), label=title+', '+year;
-  return `<article class="slide" data-category="${category}" data-year="${year}" aria-roledescription="slide" aria-label="${label}" ${i?'hidden':''}><div class="image-stage"><img src="${image}" alt="${label}" ${i?'loading="lazy"':'fetchpriority="high"'} decoding="async"></div><div class="caption"><div><h2>${title}</h2>${work.details?'<p>'+esc(work.details)+'</p>':''}</div><span class="art-year">${year}</span></div></article>`;
+  return `<article class="slide" data-category="${category}" data-year="${year}" aria-roledescription="slide" aria-label="${label}" ${i?'hidden':''}><div class="image-stage"><img src="${image}"${srcset(work.image)} alt="${label}" ${i?'loading="lazy"':'fetchpriority="high"'} decoding="async"></div><div class="caption"><div><h2>${title}</h2>${work.details?'<p>'+esc(work.details)+'</p>':''}</div><span class="art-year">${year}</span></div></article>`;
 }).join('');
 await writeFile(new URL('index.html',root),template.replace('<!-- WORKS -->',()=>slides));
 console.log('Generated public index:',works.length,'works');
