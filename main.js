@@ -30,18 +30,34 @@ let activeSlide = null;
 let transition = null;
 const slideTrack = viewer.querySelector('.slides');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const sideButtons = [-1,1].map(direction => {
+  const button = document.createElement('button');
+  button.className = 'side-nav '+(direction < 0 ? 'side-prev' : 'side-next');
+  button.type = 'button';
+  button.tabIndex = -1;
+  button.setAttribute('aria-label', direction < 0 ? 'Previous work' : 'Next work');
+  button.innerHTML = '<span aria-hidden="true"></span>';
+  button.addEventListener('click', () => { if (!swipeClickSuppressed) move(direction); });
+  viewer.append(button);
+  return button;
+});
+let swipeClickSuppressed = false;
+let swipeTimer;
 function stopTransition() {
   if (!transition) return;
   const {outgoing, animations} = transition;
   transition = null;
   for (const animation of animations) animation.cancel();
-  outgoing.hidden = true;
-  outgoing.inert = false;
-  outgoing.removeAttribute('aria-hidden');
-  outgoing.classList.remove('is-leaving');
+  if (outgoing) {
+    outgoing.hidden = true;
+    outgoing.inert = false;
+    outgoing.removeAttribute('aria-hidden');
+    outgoing.classList.remove('is-leaving');
+  }
+  activeSlide?.style.removeProperty('transform');
   slideTrack.classList.remove('is-sliding');
 }
-function slideBetween(outgoing, incoming, direction) {
+function slideBetween(outgoing, incoming, direction, offset = 0) {
   if (!outgoing || outgoing === incoming || reducedMotion.matches || !incoming.animate) return;
   outgoing.hidden = false;
   outgoing.inert = true;
@@ -51,8 +67,8 @@ function slideBetween(outgoing, incoming, direction) {
   const distance = direction > 0 ? 100 : -100;
   const options = {duration: 540, easing: 'cubic-bezier(.4,0,.2,1)'};
   const animations = [
-    outgoing.animate([{transform:'translateX(0)'},{transform:'translateX('+(-distance)+'%)'}], options),
-    incoming.animate([{transform:'translateX('+distance+'%)'},{transform:'translateX(0)'}], options)
+    outgoing.animate([{transform:'translateX('+offset+'%)'},{transform:'translateX('+(-distance)+'%)'}], options),
+    incoming.animate([{transform:'translateX('+(distance+offset)+'%)'},{transform:'translateX(0)'}], options)
   ];
   const current = {outgoing, animations};
   transition = current;
@@ -61,7 +77,8 @@ function slideBetween(outgoing, incoming, direction) {
   });
 }
 const categorySlides = () => slides.filter(slide => slide.dataset.category === category);
-function render(announce = true, direction = 0) {
+function render(announce = true, direction = 0, offset = 0) {
+  if (drag) clearDrag();
   stopTransition();
   const outgoing = activeSlide;
   const list = categorySlides();
@@ -70,12 +87,16 @@ function render(announce = true, direction = 0) {
   slides.forEach(slide => { slide.hidden = slide !== activeSlide; });
   const image = list[index].querySelector('img');
   if (image) image.loading = 'eager';
-  // Preload just the next work rather than downloading the entire collection.
-  const nextImage = list[index + 1]?.querySelector('img');
-  if (nextImage) nextImage.loading = 'eager';
+  // Keep adjacent works ready for browsing in either direction.
+  for (const neighbor of [list[index - 1], list[index + 1]]) {
+    const neighborImage = neighbor?.querySelector('img');
+    if (neighborImage) neighborImage.loading = 'eager';
+  }
   document.querySelector('#counter').textContent = `${String(index + 1).padStart(2, '0')} / ${String(list.length).padStart(2, '0')}`;
   previous.disabled = index === 0;
   next.disabled = index === list.length - 1;
+  sideButtons[0].disabled = previous.disabled;
+  sideButtons[1].disabled = next.disabled;
   viewer.setAttribute('aria-label', names[category]);
   document.querySelectorAll('[data-category]').forEach(link => {
     if (link.tagName !== 'A') return;
@@ -83,18 +104,18 @@ function render(announce = true, direction = 0) {
     else link.removeAttribute('aria-current');
   });
   if (announce) document.querySelector('#announcement').textContent = `${names[category]}, ${index + 1} of ${list.length}: ${list[index].getAttribute('aria-label')}`;
-  if (direction) slideBetween(outgoing, activeSlide, direction);
+  if (direction) slideBetween(outgoing, activeSlide, direction, offset);
 }
 function changeCategory() {
   const hash = location.hash.slice(1);
   category = categories.includes(hash) ? hash : 'painting';
   render();
 }
-function move(direction) {
+function move(direction, offset = 0) {
   const proposed = positions[category] + direction;
   if (proposed < 0 || proposed >= categorySlides().length) return;
   positions[category] = proposed;
-  render(true, direction);
+  render(true, direction, offset);
 }
 previous.addEventListener('click', () => move(-1));
 next.addEventListener('click', () => move(1));
@@ -104,18 +125,100 @@ document.addEventListener('keydown', event => {
   if (event.key === 'ArrowLeft') { event.preventDefault(); move(-1); }
   if (event.key === 'ArrowRight') { event.preventDefault(); move(1); }
 });
-let touchStart = null;
+let drag = null;
+function clearNeighbor() {
+  if (!drag?.neighbor) return;
+  const neighbor = drag.neighbor;
+  neighbor.hidden = true;
+  neighbor.inert = false;
+  neighbor.removeAttribute('aria-hidden');
+  neighbor.style.removeProperty('transform');
+  neighbor.classList.remove('is-leaving');
+  drag.neighbor = null;
+}
+function clearDrag() {
+  clearNeighbor();
+  activeSlide?.style.removeProperty('transform');
+  slideTrack.classList.remove('is-sliding');
+  drag = null;
+}
+function dragArtwork(dx) {
+  const direction = dx < 0 ? 1 : -1;
+  const neighbor = categorySlides()[positions[category] + direction];
+  if (reducedMotion.matches) return;
+  if (drag.neighbor !== neighbor) {
+    clearNeighbor();
+    if (neighbor) {
+      neighbor.hidden = false;
+      neighbor.inert = true;
+      neighbor.setAttribute('aria-hidden','true');
+      neighbor.classList.add('is-leaving');
+      drag.neighbor = neighbor;
+    }
+  }
+  const width = slideTrack.clientWidth;
+  drag.offset = Math.max(-100, Math.min(100, dx / width * 100)) * (neighbor ? 1 : .22);
+  slideTrack.classList.add('is-sliding');
+  activeSlide.style.transform = 'translateX('+drag.offset+'%)';
+  if (neighbor) neighbor.style.transform = 'translateX('+(drag.offset+direction*100)+'%)';
+}
+function suppressSwipeClick() {
+  swipeClickSuppressed = true;
+  clearTimeout(swipeTimer);
+  swipeTimer = setTimeout(() => { swipeClickSuppressed = false; }, 300);
+}
 viewer.addEventListener('touchstart', event => {
-  if (event.touches.length !== 1) { touchStart = null; return; }
-  touchStart = {x: event.touches[0].clientX, y: event.touches[0].clientY};
-}, {passive: true});
-viewer.addEventListener('touchend', event => {
-  if (!touchStart) return;
-  const dx = event.changedTouches[0].clientX - touchStart.x;
-  const dy = event.changedTouches[0].clientY - touchStart.y;
-  if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.4) move(dx < 0 ? 1 : -1);
-  touchStart = null;
-}, {passive: true});
-viewer.addEventListener('touchcancel', () => { touchStart = null; }, {passive: true});
+  if (event.touches.length !== 1 || event.target.closest('.gallery-controls')) {
+    if (drag) clearDrag();
+    return;
+  }
+  stopTransition();
+  drag = {x:event.touches[0].clientX,y:event.touches[0].clientY,offset:0,axis:null,neighbor:null};
+},{passive:true});
+viewer.addEventListener('touchmove', event => {
+  if (!drag || event.touches.length !== 1) return;
+  const dx=event.touches[0].clientX-drag.x, dy=event.touches[0].clientY-drag.y;
+  if (!drag.axis && Math.max(Math.abs(dx),Math.abs(dy))>10) drag.axis=Math.abs(dx)>Math.abs(dy)*1.25?'x':'y';
+  if (drag.axis!=='x') return;
+  dragArtwork(dx);
+},{passive:true});
+function finishDrag(event, cancelled=false) {
+  if (!drag) return;
+  const dx=event.changedTouches[0]?.clientX-drag.x;
+  const offset=drag.offset, direction=dx<0?1:-1;
+  const moved=drag.axis==='x';
+  const canMove=moved && !cancelled && Math.abs(dx)>Math.min(65,slideTrack.clientWidth*.18) && !!categorySlides()[positions[category]+direction];
+  if(moved) suppressSwipeClick();
+  if(canMove) {
+    clearDrag();
+    move(direction,reducedMotion.matches?0:offset);
+    return;
+  }
+  if(moved && !reducedMotion.matches && activeSlide.animate && offset) {
+    const outgoing=drag.neighbor;
+    const options={duration:220,easing:'cubic-bezier(.2,.7,.25,1)'};
+    const animations=[activeSlide.animate([{transform:'translateX('+offset+'%)'},{transform:'translateX(0)'}],options)];
+    activeSlide.style.removeProperty('transform');
+    if(outgoing){
+      const distance=offset<0?100:-100;
+      animations.push(outgoing.animate([{transform:'translateX('+(offset+distance)+'%)'},{transform:'translateX('+distance+'%)'}],options));
+      outgoing.style.removeProperty('transform');
+    }
+    drag=null;
+    const current={outgoing,animations};
+    transition=current;
+    Promise.allSettled(animations.map(animation=>animation.finished)).then(()=>{if(transition===current)stopTransition()});
+    return;
+  }
+  clearDrag();
+}
+viewer.addEventListener('touchend',event=>finishDrag(event),{passive:true});
+viewer.addEventListener('touchcancel',event=>finishDrag(event,true),{passive:true});
+viewer.addEventListener('click', event => {
+  if (swipeClickSuppressed && event.target.closest('.video-link, .side-nav')) {
+    event.preventDefault();
+    event.stopImmediatePropagation();
+  }
+},true);
 changeCategory();
 document.querySelector('#year').textContent = new Date().getFullYear();
