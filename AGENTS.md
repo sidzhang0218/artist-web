@@ -30,4 +30,4 @@
 - `archive/index.html` is `noindex` (it is only the password page).
 
 ## Phone menu
-- On phones the header menu (Painting / Sculpture / Video/Photography / Archive) always stays on one line; its font scales with `clamp(11.5px,3.55vw,14px)` so it fits down to 320px wide screens.
+- On phones the header menu is two rows of two (Painting, Sculpture / Video/Photography, Archive) at 14px, via a CSS grid on `.site-header nav`.

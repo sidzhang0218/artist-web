@@ -24,8 +24,8 @@ footer{max-width:1600px;display:flex;align-items:center;justify-content:space-be
 
 @media(max-width:650px){.selection-label{font-size:14px}.video-source{font-size:12.25px}}
 
-/* Phones: the menu always stays on one line; the text shrinks a little on narrow screens. */
-@media(max-width:650px){.site-header nav{flex-wrap:nowrap;gap:8px}.site-header nav a{font-size:clamp(11.5px,3.55vw,14px);white-space:nowrap}}
+/* Phones: the menu is two rows of two (Painting, Sculpture / Video/Photography, Archive) at full size. */
+@media(max-width:650px){.site-header nav{display:grid;grid-template-columns:auto auto;justify-content:start;column-gap:28px;row-gap:2px}.site-header nav a{font-size:14px;white-space:nowrap;justify-self:start}}
 
 /* Keep outgoing artwork beside the incoming slide during navigation. */
 .slides.is-sliding{position:relative;overflow:hidden}
