@@ -21,7 +21,7 @@ iframe{width:100%;height:100dvh;border:0;display:block}[hidden]{display:none!imp
 @keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
 @media(prefers-reduced-motion:reduce){.field.error{animation:none}button{transition:none}}
 </style>
-<main><form><h1>Archive</h1><div class="field"><label class="sr-only" for="code">Password</label><input id="code" type="password" name="code" inputmode="numeric" placeholder="Password" required autofocus autocomplete="current-password"><button aria-label="Enter archive"><svg width="22" height="14" viewBox="0 0 22 14" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M1 7h19M14 1.5 20 7l-6 5.5"/></svg></button></div><p role="status" aria-live="polite"></p></form></main>
+<main><form><h1 class="sr-only">Archive</h1><div class="field"><label class="sr-only" for="code">Password</label><input id="code" type="password" name="code" inputmode="numeric" placeholder="Password" required autofocus autocomplete="current-password"><button aria-label="Enter archive"><svg width="22" height="14" viewBox="0 0 22 14" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M1 7h19M14 1.5 20 7l-6 5.5"/></svg></button></div><p role="status" aria-live="polite"></p></form></main>
 <iframe hidden title="Studio Archive"></iframe>
 <script>
 const form=document.querySelector('form'), message=document.querySelector('[role=status]'), field=form.querySelector('.field');
