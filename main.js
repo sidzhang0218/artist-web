@@ -155,6 +155,30 @@ function updateThumbs() {
     thumbStrip.scrollTo({left, behavior: reducedMotion.matches ? 'auto' : 'smooth'});
   }
 }
+// Desktop: when the strip is wider than the window, the mouse wheel and a click-drag
+// scroll it sideways (trackpads already scroll it natively).
+thumbStrip.addEventListener('wheel', event => {
+  if (thumbStrip.scrollWidth <= thumbStrip.clientWidth || Math.abs(event.deltaX) > Math.abs(event.deltaY)) return;
+  event.preventDefault();
+  thumbStrip.scrollLeft += event.deltaY;
+}, {passive: false});
+let stripDrag = null, stripDragged = false;
+thumbStrip.addEventListener('pointerdown', event => {
+  if (event.pointerType !== 'mouse' || event.button !== 0) return;
+  stripDrag = {x: event.clientX, left: thumbStrip.scrollLeft};
+  stripDragged = false;
+});
+window.addEventListener('pointermove', event => {
+  if (!stripDrag) return;
+  const dx = event.clientX - stripDrag.x;
+  if (Math.abs(dx) > 5) { stripDragged = true; thumbStrip.classList.add('is-dragging'); }
+  if (stripDragged) thumbStrip.scrollLeft = stripDrag.left - dx;
+});
+window.addEventListener('pointerup', () => { stripDrag = null; thumbStrip.classList.remove('is-dragging'); });
+thumbStrip.addEventListener('dragstart', event => event.preventDefault());
+thumbStrip.addEventListener('click', event => {
+  if (stripDragged) { event.stopPropagation(); event.preventDefault(); stripDragged = false; }
+}, true);
 for (const button of thumbButtons) button.addEventListener('click', () => {
   const target = Number(button.dataset.index), from = positions[category];
   if (target === from) return;
