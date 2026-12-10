@@ -29,7 +29,7 @@ const grid = indexed.map(({work, index}) => {
   const image = work.youtubeId
     ? `<img src="https://i.ytimg.com/vi/${esc(work.youtubeId)}/mqdefault.jpg" alt="" loading="lazy" decoding="async">`
     : `<img src="${esc(work.image)}"${srcset(work.image).replace(/sizes="[^"]*"/, 'sizes="'+gridSizes+'"')} alt="" loading="lazy" decoding="async">`;
-  return `<button class="grid-item" type="button" data-grid="${esc(work.category)}" data-index="${index}" hidden><span class="grid-image">${image}</span><span class="grid-caption"><span class="grid-title">${esc(work.title)}</span>, ${esc(work.year)}</span></button>`;
+  return `<button class="grid-item" type="button" data-grid="${esc(work.category)}" data-index="${index}" hidden><span class="grid-image">${image}</span><span class="grid-caption"><span><strong>${esc(work.title)}</strong>${work.year?', '+esc(work.year):''}${work.details?'<br>'+esc(work.details):''}</span></span></button>`;
 }).join('');
 const home = JSON.parse(await readFile(new URL('src/home.json', root), 'utf8'));
 const homeFigure = `<figure class="home-figure"><img src="${esc(home.image)}"${srcset(home.image)} alt="${esc(home.alt)}" fetchpriority="high" decoding="async"><figcaption><cite>${esc(home.title)}</cite>, ${esc(home.year)} ${esc(home.note)}</figcaption></figure>`;
