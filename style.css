@@ -54,7 +54,7 @@ footer{max-width:1600px;display:flex;align-items:center;justify-content:space-be
 .thumb:focus-visible{outline:1px solid #202020;outline-offset:2px}
 .thumbs.is-dragging,.thumbs.is-dragging .thumb{cursor:grabbing}
 /* View toggle (top right of the artwork): one work at a time, or a grid of the whole category. */
-.site-header{position:relative}.view-toggle{position:absolute;right:calc(5% - 7px);top:calc(100% - 34px);z-index:3;display:grid;place-items:center;width:28px;height:28px;padding:0;border:0;background:none;color:#a6a6a6;cursor:pointer;transition:color .2s}
+.nav-divider{width:1px;height:16px;background:#d0d0d0}.view-toggle{position:relative;margin:0 -7px 0 -6px;z-index:3;display:grid;place-items:center;width:28px;height:28px;padding:0;border:0;background:none;color:#a6a6a6;cursor:pointer;transition:color .2s}
 .view-toggle:hover{color:#1c1c1c}.view-toggle:focus-visible{outline:1px solid #202020;outline-offset:1px}
 .view-toggle .icon-single,.grid-mode .view-toggle .icon-grid{display:none}.grid-mode .view-toggle .icon-single{display:block}
 .grid-view{display:none}
@@ -72,6 +72,7 @@ footer{max-width:1600px;display:flex;align-items:center;justify-content:space-be
 @media(prefers-reduced-motion:reduce){.grid-image img,.grid-caption{transition:none!important}}
 /* Desktop: header, artwork, caption, line navigation and footer fit in one screen. */
 @media(min-width:651px){.image-stage{height:clamp(260px,calc(100dvh - 396px),690px)}footer{padding-top:24px;padding-bottom:24px}}
-@media(max-width:650px){.thumbs-track{gap:2px}.view-toggle{right:calc(6% - 7px)}.grid-mode #viewer{width:88%}.grid-mode .grid-view{grid-template-columns:1fr;gap:26px}.grid-item{margin-bottom:44px}.grid-image{height:auto}.grid-image img{width:100%;max-height:none}.grid-caption{font-size:14px;line-height:1.6}}
+@media(max-width:650px){.thumbs-track{gap:2px}.grid-mode #viewer{width:88%}.grid-mode .grid-view{grid-template-columns:1fr;gap:26px}.grid-item{margin-bottom:44px}.grid-image{height:auto}.grid-image img{width:100%;max-height:none}.grid-caption{font-size:14px;line-height:1.6}}
 
-.is-home .view-toggle{display:none}
+.is-home .view-toggle,.is-home .nav-divider{display:none}
+@media(max-width:650px){.site-header{position:relative}.nav-divider{display:none}.view-toggle{position:absolute;top:34px;right:calc(6% - 7px);margin:0}}
