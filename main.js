@@ -89,11 +89,23 @@ function updateSideZones() {
   viewer.style.setProperty('--side-top', (height - visibleHeight) / 2 + 'px');
   viewer.style.setProperty('--side-height', visibleHeight + 'px');
   viewer.classList.toggle('has-video', category === 'videophotography');
+  fitCaptions(stage.clientWidth, height);
+}
+// Align each artwork caption with the visible image width (all stages share one size).
+// Keep at least 280px so text never gets cramped beside narrow portrait works.
+function fitCaptions(stageWidth, stageHeight) {
+  for (const slide of slides) {
+    const image = slide.querySelector('.image-stage:not(.video-stage) img');
+    const caption = slide.querySelector('.caption');
+    if (!image || !caption || !stageWidth) continue;
+    const width = image.naturalWidth && image.naturalHeight
+      ? Math.min(stageWidth, stageHeight * image.naturalWidth / image.naturalHeight)
+      : stageWidth;
+    caption.style.maxWidth = Math.round(Math.max(width, Math.min(stageWidth, 280))) + 'px';
+  }
 }
 window.addEventListener('resize', updateSideZones);
-viewer.addEventListener('load', event => {
-  if (activeSlide?.contains(event.target)) updateSideZones();
-}, true);
+viewer.addEventListener('load', updateSideZones, true);
 viewer.addEventListener('error', event => {
   if (activeSlide?.contains(event.target)) updateSideZones();
 }, true);
