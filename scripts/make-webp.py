@@ -11,7 +11,9 @@ root = pathlib.Path(__file__).resolve().parent.parent
 out = root / 'assets/artworks/web'
 out.mkdir(parents=True, exist_ok=True)
 manifest = {}
-for work in json.loads((root / 'src/works.json').read_text()):
+works = json.loads((root / 'src/works.json').read_text())
+works.append(json.loads((root / 'src/home.json').read_text()))  # home page image
+for work in works:
     image = work.get('image')
     if not image:
         continue
@@ -22,7 +24,7 @@ for work in json.loads((root / 'src/works.json').read_text()):
         if picture.mode not in ('RGB', 'RGBA'):
             picture = picture.convert('RGBA' if 'A' in picture.getbands() else 'RGB')
         widths = sorted({min(width, picture.width) for width in WIDTHS})
-        manifest[image] = [[f'./assets/artworks/web/{source.stem}-{width}.webp', width] for width in widths]
+        manifest[image] = [[f'./{out.relative_to(root).as_posix()}/{source.stem}-{width}.webp', width] for width in widths]
         for width in widths:
             target = out / f'{source.stem}-{width}.webp'
             if target.exists():

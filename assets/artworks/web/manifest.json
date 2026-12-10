@@ -284,5 +284,19 @@
    "./assets/artworks/web/2026-02-1448.webp",
    1448
   ]
+ ],
+ "./assets/home/every-day-is-the-last-day.jpg": [
+  [
+   "./assets/artworks/web/every-day-is-the-last-day-800.webp",
+   800
+  ],
+  [
+   "./assets/artworks/web/every-day-is-the-last-day-1200.webp",
+   1200
+  ],
+  [
+   "./assets/artworks/web/every-day-is-the-last-day-1600.webp",
+   1600
+  ]
  ]
 }

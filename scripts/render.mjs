@@ -16,5 +16,7 @@ const slides = works.map((work,i) => {
   const year=esc(work.year), image=esc(work.image), label=title+', '+year;
   return `<article class="slide" data-category="${category}" data-year="${year}" aria-roledescription="slide" aria-label="${label}" hidden><div class="image-stage"><img src="${image}"${srcset(work.image)} alt="${label}" loading="lazy" decoding="async"></div><div class="caption"><div><h2>${title}</h2>${work.details?'<p>'+esc(work.details)+'</p>':''}</div><span class="art-year">${year}</span></div></article>`;
 }).join('');
-await writeFile(new URL('index.html',root),template.replace('<!-- WORKS -->',()=>slides));
+const home = JSON.parse(await readFile(new URL('src/home.json', root), 'utf8'));
+const homeFigure = `<figure class="home-figure"><img src="${esc(home.image)}"${srcset(home.image)} alt="${esc(home.alt)}" fetchpriority="high" decoding="async"><figcaption>${esc(home.prefix)} <cite>${esc(home.title)}</cite></figcaption></figure>`;
+await writeFile(new URL('index.html',root),template.replace('<!-- HOME -->',()=>homeFigure).replace('<!-- WORKS -->',()=>slides));
 console.log('Generated public index:',works.length,'works');
