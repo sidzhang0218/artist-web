@@ -10,6 +10,7 @@
 @media(prefers-reduced-motion:reduce){#archive-dialog[open]{animation:none}}
 #archive-dialog.expanded{box-shadow:none;animation:none;inset:0;width:100%;height:100dvh;max-width:none;max-height:none;margin:0;padding:0}
 #archive-dialog.expanded iframe{height:100%}
+#archive-dialog.viewer-open>button{opacity:0;pointer-events:none}
 </style></head><body>
 <header class="site-header"><a class="wordmark" href="/">Sid Zhang<span class="selection-label">Selected works</span></a><nav aria-label="Artwork categories"><a href="#painting" data-category="painting" aria-current="page">Painting</a><a href="#sculpture" data-category="sculpture">Sculpture</a><a href="#videophotography" data-category="videophotography">Video/Photography</a><a id="archive-entry" href="/archive/?v=password-only-20261210">Archive</a></nav></header>
 <main id="viewer" aria-label="Painting" aria-roledescription="carousel"><h1 class="sr-only">Sid Zhang — selected work</h1><div class="slides"><!-- WORKS --></div><div class="gallery-controls"><span id="counter" aria-hidden="true">01 / 14</span></div><p id="announcement" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></p></main><footer><a href="mailto:sidzhang0218@gmail.com">sidzhang0218@gmail.com</a><span>© <span id="year">2026</span> <a href="/">Sid Zhang</a></span></footer><script type="module" src="./main.js?v=webp-woff2-20261210"></script><dialog id="archive-dialog" aria-label="Archive"><button aria-label="Close">×</button><iframe title="Archive"></iframe></dialog>
@@ -17,13 +18,40 @@
 const entry=document.querySelector('#archive-entry');
 const dialog=document.querySelector('#archive-dialog');
 const archiveFrame=dialog.querySelector('iframe');
-let observer;
+let observer,galleryObserver;
+// The Archive server renders its own full-image viewer with a close button.
+// While any full-viewport fixed layer is open in the gallery, hide this dialog's close button.
+function watchGallery(frame){
+  frame.addEventListener('load',()=>{
+    galleryObserver?.disconnect();
+    const doc=frame.contentDocument,win=frame.contentWindow;
+    if(!doc?.body) return;
+    let queued=false;
+    const check=()=>{
+      queued=false;
+      const viewerOpen=[...doc.body.querySelectorAll('*')].some(el=>{
+        const style=win.getComputedStyle(el);
+        if(style.position!=='fixed'||style.display==='none'||style.visibility==='hidden'||Number(style.opacity)===0) return false;
+        const box=el.getBoundingClientRect();
+        return box.width>=win.innerWidth*.9&&box.height>=win.innerHeight*.9;
+      });
+      dialog.classList.toggle('viewer-open',viewerOpen);
+    };
+    const queue=()=>{if(!queued){queued=true;requestAnimationFrame(check);}};
+    galleryObserver=new MutationObserver(queue);
+    galleryObserver.observe(doc.documentElement,{subtree:true,childList:true,attributes:true});
+    win.addEventListener('transitionend',queue);
+    check();
+  });
+}
 archiveFrame.addEventListener('load',()=>{
   const doc=archiveFrame.contentDocument;
   const main=doc?.querySelector('main');
   if(!main) return;
   observer=new MutationObserver(()=>dialog.classList.toggle('expanded',main.hidden));
   observer.observe(main,{attributes:true,attributeFilter:['hidden']});
+  const gallery=doc.querySelector('iframe');
+  if(gallery) watchGallery(gallery);
   main.querySelector('input')?.focus();
 });
 entry.addEventListener('click',event=>{
@@ -35,7 +63,8 @@ entry.addEventListener('click',event=>{
 dialog.querySelector('button').onclick=()=>dialog.close();
 dialog.addEventListener('close',()=>{
   observer?.disconnect();
+  galleryObserver?.disconnect();
   archiveFrame.removeAttribute('src');
-  dialog.classList.remove('expanded');
+  dialog.classList.remove('expanded','viewer-open');
 });
 </script></body></html>
