@@ -125,7 +125,7 @@ function render(announce = true, direction = 0, offset = 0) {
     const neighborImage = neighbor?.querySelector('img');
     if (neighborImage) neighborImage.loading = 'eager';
   }
-  document.querySelector('#counter').textContent = `${String(index + 1).padStart(2, '0')} / ${String(list.length).padStart(2, '0')}`;
+  updateThumbs();
   sideButtons[0].disabled = index === 0;
   sideButtons[1].disabled = index === list.length - 1;
   updateSideZones();
@@ -138,6 +138,29 @@ function render(announce = true, direction = 0, offset = 0) {
   if (announce) document.querySelector('#announcement').textContent = `${names[category]}, ${index + 1} of ${list.length}: ${list[index].getAttribute('aria-label')}`;
   if (direction) slideBetween(outgoing, activeSlide, direction, offset);
 }
+// Thumbnail strip: jump straight to a work. The current one is marked aria-current
+// and scrolled into the middle of the strip (horizontal only, never the page).
+const thumbButtons = [...document.querySelectorAll('.thumb')];
+const thumbStrip = document.querySelector('.thumbs');
+function updateThumbs() {
+  let current = null;
+  for (const button of thumbButtons) {
+    button.hidden = button.dataset.thumb !== category;
+    const on = !button.hidden && Number(button.dataset.index) === positions[category];
+    if (on) { button.setAttribute('aria-current', 'true'); current = button; }
+    else button.removeAttribute('aria-current');
+  }
+  if (current && thumbStrip.scrollWidth > thumbStrip.clientWidth) {
+    const left = current.offsetLeft - (thumbStrip.clientWidth - current.offsetWidth) / 2;
+    thumbStrip.scrollTo({left, behavior: reducedMotion.matches ? 'auto' : 'smooth'});
+  }
+}
+for (const button of thumbButtons) button.addEventListener('click', () => {
+  const target = Number(button.dataset.index), from = positions[category];
+  if (target === from) return;
+  positions[category] = target;
+  render(true, target > from ? 1 : -1);
+});
 function changeCategory() {
   const hash = location.hash.slice(1);
   category = categories.includes(hash) ? hash : null;

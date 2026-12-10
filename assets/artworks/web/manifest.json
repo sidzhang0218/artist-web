@@ -1,169 +1,15 @@
 {
- "./assets/artworks/portfolio-01.jpeg": [
+ "./assets/artworks/studio-506.jpg": [
   [
-   "./assets/artworks/web/portfolio-01-800.webp",
+   "./assets/artworks/web/studio-506-800.webp",
    800
   ],
   [
-   "./assets/artworks/web/portfolio-01-1200.webp",
+   "./assets/artworks/web/studio-506-1200.webp",
    1200
   ],
   [
-   "./assets/artworks/web/portfolio-01-1589.webp",
-   1589
-  ]
- ],
- "./assets/artworks/portfolio-04.jpeg": [
-  [
-   "./assets/artworks/web/portfolio-04-800.webp",
-   800
-  ],
-  [
-   "./assets/artworks/web/portfolio-04-1200.webp",
-   1200
-  ],
-  [
-   "./assets/artworks/web/portfolio-04-1600.webp",
-   1600
-  ]
- ],
- "./assets/artworks/portfolio-07.jpeg": [
-  [
-   "./assets/artworks/web/portfolio-07-800.webp",
-   800
-  ],
-  [
-   "./assets/artworks/web/portfolio-07-1200.webp",
-   1200
-  ],
-  [
-   "./assets/artworks/web/portfolio-07-1471.webp",
-   1471
-  ]
- ],
- "./assets/artworks/portfolio-08.jpeg": [
-  [
-   "./assets/artworks/web/portfolio-08-800.webp",
-   800
-  ],
-  [
-   "./assets/artworks/web/portfolio-08-1200.webp",
-   1200
-  ],
-  [
-   "./assets/artworks/web/portfolio-08-1600.webp",
-   1600
-  ]
- ],
- "./assets/artworks/portfolio-09.jpeg": [
-  [
-   "./assets/artworks/web/portfolio-09-800.webp",
-   800
-  ],
-  [
-   "./assets/artworks/web/portfolio-09-1200.webp",
-   1200
-  ],
-  [
-   "./assets/artworks/web/portfolio-09-1600.webp",
-   1600
-  ]
- ],
- "./assets/artworks/portfolio-10.jpeg": [
-  [
-   "./assets/artworks/web/portfolio-10-800.webp",
-   800
-  ],
-  [
-   "./assets/artworks/web/portfolio-10-1200.webp",
-   1200
-  ],
-  [
-   "./assets/artworks/web/portfolio-10-1503.webp",
-   1503
-  ]
- ],
- "./assets/artworks/portfolio-11.jpeg": [
-  [
-   "./assets/artworks/web/portfolio-11-800.webp",
-   800
-  ],
-  [
-   "./assets/artworks/web/portfolio-11-1200.webp",
-   1200
-  ],
-  [
-   "./assets/artworks/web/portfolio-11-1600.webp",
-   1600
-  ]
- ],
- "./assets/artworks/portfolio-16.jpeg": [
-  [
-   "./assets/artworks/web/portfolio-16-800.webp",
-   800
-  ],
-  [
-   "./assets/artworks/web/portfolio-16-1200.webp",
-   1200
-  ],
-  [
-   "./assets/artworks/web/portfolio-16-1600.webp",
-   1600
-  ]
- ],
- "./assets/artworks/portfolio-17.jpeg": [
-  [
-   "./assets/artworks/web/portfolio-17-800.webp",
-   800
-  ],
-  [
-   "./assets/artworks/web/portfolio-17-1200.webp",
-   1200
-  ],
-  [
-   "./assets/artworks/web/portfolio-17-1600.webp",
-   1600
-  ]
- ],
- "./assets/artworks/portfolio-18.jpeg": [
-  [
-   "./assets/artworks/web/portfolio-18-800.webp",
-   800
-  ],
-  [
-   "./assets/artworks/web/portfolio-18-1200.webp",
-   1200
-  ],
-  [
-   "./assets/artworks/web/portfolio-18-1600.webp",
-   1600
-  ]
- ],
- "./assets/artworks/town-painting-2.jpg": [
-  [
-   "./assets/artworks/web/town-painting-2-800.webp",
-   800
-  ],
-  [
-   "./assets/artworks/web/town-painting-2-1200.webp",
-   1200
-  ],
-  [
-   "./assets/artworks/web/town-painting-2-1600.webp",
-   1600
-  ]
- ],
- "./assets/artworks/town-painting-3.jpg": [
-  [
-   "./assets/artworks/web/town-painting-3-800.webp",
-   800
-  ],
-  [
-   "./assets/artworks/web/town-painting-3-1200.webp",
-   1200
-  ],
-  [
-   "./assets/artworks/web/town-painting-3-1600.webp",
+   "./assets/artworks/web/studio-506-1600.webp",
    1600
   ]
  ],
@@ -181,79 +27,185 @@
    1600
   ]
  ],
- "./assets/artworks/studio-506.jpg": [
+ "./assets/artworks/town-painting-3.jpg": [
   [
-   "./assets/artworks/web/studio-506-800.webp",
+   "./assets/artworks/web/town-painting-3-800.webp",
    800
   ],
   [
-   "./assets/artworks/web/studio-506-1200.webp",
+   "./assets/artworks/web/town-painting-3-1200.webp",
    1200
   ],
   [
-   "./assets/artworks/web/studio-506-1600.webp",
+   "./assets/artworks/web/town-painting-3-1600.webp",
    1600
   ]
  ],
- "./assets/artworks/portfolio-22.jpeg": [
+ "./assets/artworks/town-painting-2.jpg": [
   [
-   "./assets/artworks/web/portfolio-22-800.webp",
+   "./assets/artworks/web/town-painting-2-800.webp",
    800
   ],
   [
-   "./assets/artworks/web/portfolio-22-1002.webp",
-   1002
-  ]
- ],
- "./assets/artworks/portfolio-23.jpeg": [
-  [
-   "./assets/artworks/web/portfolio-23-800.webp",
-   800
-  ],
-  [
-   "./assets/artworks/web/portfolio-23-1200.webp",
+   "./assets/artworks/web/town-painting-2-1200.webp",
    1200
   ],
   [
-   "./assets/artworks/web/portfolio-23-1521.webp",
-   1521
+   "./assets/artworks/web/town-painting-2-1600.webp",
+   1600
   ]
  ],
- "./assets/artworks/portfolio-24.jpeg": [
+ "./assets/artworks/portfolio-18.jpeg": [
   [
-   "./assets/artworks/web/portfolio-24-800.webp",
+   "./assets/artworks/web/portfolio-18-800.webp",
    800
   ],
   [
-   "./assets/artworks/web/portfolio-24-1200.webp",
+   "./assets/artworks/web/portfolio-18-1200.webp",
    1200
   ],
   [
-   "./assets/artworks/web/portfolio-24-1429.webp",
-   1429
+   "./assets/artworks/web/portfolio-18-1600.webp",
+   1600
   ]
  ],
- "./assets/artworks/portfolio-25.jpeg": [
+ "./assets/artworks/portfolio-17.jpeg": [
   [
-   "./assets/artworks/web/portfolio-25-800.webp",
+   "./assets/artworks/web/portfolio-17-800.webp",
    800
   ],
   [
-   "./assets/artworks/web/portfolio-25-1086.webp",
-   1086
-  ]
- ],
- "./assets/artworks/slash-c51b0407.png": [
-  [
-   "./assets/artworks/web/slash-c51b0407-800.webp",
-   800
-  ],
-  [
-   "./assets/artworks/web/slash-c51b0407-1200.webp",
+   "./assets/artworks/web/portfolio-17-1200.webp",
    1200
   ],
   [
-   "./assets/artworks/web/slash-c51b0407-1448.webp",
+   "./assets/artworks/web/portfolio-17-1600.webp",
+   1600
+  ]
+ ],
+ "./assets/artworks/portfolio-16.jpeg": [
+  [
+   "./assets/artworks/web/portfolio-16-800.webp",
+   800
+  ],
+  [
+   "./assets/artworks/web/portfolio-16-1200.webp",
+   1200
+  ],
+  [
+   "./assets/artworks/web/portfolio-16-1600.webp",
+   1600
+  ]
+ ],
+ "./assets/artworks/portfolio-11.jpeg": [
+  [
+   "./assets/artworks/web/portfolio-11-800.webp",
+   800
+  ],
+  [
+   "./assets/artworks/web/portfolio-11-1200.webp",
+   1200
+  ],
+  [
+   "./assets/artworks/web/portfolio-11-1600.webp",
+   1600
+  ]
+ ],
+ "./assets/artworks/portfolio-10.jpeg": [
+  [
+   "./assets/artworks/web/portfolio-10-800.webp",
+   800
+  ],
+  [
+   "./assets/artworks/web/portfolio-10-1200.webp",
+   1200
+  ],
+  [
+   "./assets/artworks/web/portfolio-10-1503.webp",
+   1503
+  ]
+ ],
+ "./assets/artworks/portfolio-09.jpeg": [
+  [
+   "./assets/artworks/web/portfolio-09-800.webp",
+   800
+  ],
+  [
+   "./assets/artworks/web/portfolio-09-1200.webp",
+   1200
+  ],
+  [
+   "./assets/artworks/web/portfolio-09-1600.webp",
+   1600
+  ]
+ ],
+ "./assets/artworks/portfolio-08.jpeg": [
+  [
+   "./assets/artworks/web/portfolio-08-800.webp",
+   800
+  ],
+  [
+   "./assets/artworks/web/portfolio-08-1200.webp",
+   1200
+  ],
+  [
+   "./assets/artworks/web/portfolio-08-1600.webp",
+   1600
+  ]
+ ],
+ "./assets/artworks/portfolio-07.jpeg": [
+  [
+   "./assets/artworks/web/portfolio-07-800.webp",
+   800
+  ],
+  [
+   "./assets/artworks/web/portfolio-07-1200.webp",
+   1200
+  ],
+  [
+   "./assets/artworks/web/portfolio-07-1471.webp",
+   1471
+  ]
+ ],
+ "./assets/artworks/portfolio-04.jpeg": [
+  [
+   "./assets/artworks/web/portfolio-04-800.webp",
+   800
+  ],
+  [
+   "./assets/artworks/web/portfolio-04-1200.webp",
+   1200
+  ],
+  [
+   "./assets/artworks/web/portfolio-04-1600.webp",
+   1600
+  ]
+ ],
+ "./assets/artworks/portfolio-01.jpeg": [
+  [
+   "./assets/artworks/web/portfolio-01-800.webp",
+   800
+  ],
+  [
+   "./assets/artworks/web/portfolio-01-1200.webp",
+   1200
+  ],
+  [
+   "./assets/artworks/web/portfolio-01-1589.webp",
+   1589
+  ]
+ ],
+ "./assets/artworks/2026-02.jpeg": [
+  [
+   "./assets/artworks/web/2026-02-800.webp",
+   800
+  ],
+  [
+   "./assets/artworks/web/2026-02-1200.webp",
+   1200
+  ],
+  [
+   "./assets/artworks/web/2026-02-1448.webp",
    1448
   ]
  ],
@@ -271,18 +223,66 @@
    1448
   ]
  ],
- "./assets/artworks/2026-02.jpeg": [
+ "./assets/artworks/slash-c51b0407.png": [
   [
-   "./assets/artworks/web/2026-02-800.webp",
+   "./assets/artworks/web/slash-c51b0407-800.webp",
    800
   ],
   [
-   "./assets/artworks/web/2026-02-1200.webp",
+   "./assets/artworks/web/slash-c51b0407-1200.webp",
    1200
   ],
   [
-   "./assets/artworks/web/2026-02-1448.webp",
+   "./assets/artworks/web/slash-c51b0407-1448.webp",
    1448
+  ]
+ ],
+ "./assets/artworks/portfolio-25.jpeg": [
+  [
+   "./assets/artworks/web/portfolio-25-800.webp",
+   800
+  ],
+  [
+   "./assets/artworks/web/portfolio-25-1086.webp",
+   1086
+  ]
+ ],
+ "./assets/artworks/portfolio-24.jpeg": [
+  [
+   "./assets/artworks/web/portfolio-24-800.webp",
+   800
+  ],
+  [
+   "./assets/artworks/web/portfolio-24-1200.webp",
+   1200
+  ],
+  [
+   "./assets/artworks/web/portfolio-24-1429.webp",
+   1429
+  ]
+ ],
+ "./assets/artworks/portfolio-23.jpeg": [
+  [
+   "./assets/artworks/web/portfolio-23-800.webp",
+   800
+  ],
+  [
+   "./assets/artworks/web/portfolio-23-1200.webp",
+   1200
+  ],
+  [
+   "./assets/artworks/web/portfolio-23-1521.webp",
+   1521
+  ]
+ ],
+ "./assets/artworks/portfolio-22.jpeg": [
+  [
+   "./assets/artworks/web/portfolio-22-800.webp",
+   800
+  ],
+  [
+   "./assets/artworks/web/portfolio-22-1002.webp",
+   1002
   ]
  ],
  "./assets/home/every-day-is-the-last-day.jpg": [

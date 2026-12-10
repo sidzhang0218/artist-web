@@ -16,7 +16,15 @@ const slides = works.map((work,i) => {
   const year=esc(work.year), image=esc(work.image), label=title+', '+year;
   return `<article class="slide" data-category="${category}" data-year="${year}" aria-roledescription="slide" aria-label="${label}" hidden><div class="image-stage"><img src="${image}"${srcset(work.image)} alt="${label}" loading="lazy" decoding="async"></div><div class="caption"><div><h2>${title}</h2>${work.details?'<p>'+esc(work.details)+'</p>':''}</div><span class="art-year">${year}</span></div></article>`;
 }).join('');
+// Thumbnail strip: one button per work; main.js shows the current category's buttons.
+const thumbFiles = existsSync(new URL('assets/artworks/web/thumbs.json', root)) ? JSON.parse(await readFile(new URL('assets/artworks/web/thumbs.json', root), 'utf8')) : {};
+const counts = {};
+const thumbs = works.map(work => {
+  const index = counts[work.category] = (counts[work.category] ?? -1) + 1;
+  const [src, w, h] = work.youtubeId ? ['https://i.ytimg.com/vi/'+work.youtubeId+'/mqdefault.jpg', 320, 180] : thumbFiles[work.image] ?? [work.image, 4, 3];
+  return `<button class="thumb" type="button" data-thumb="${esc(work.category)}" data-index="${index}" aria-label="${esc(work.title)}, ${esc(work.year)}" hidden><img src="${esc(src)}" alt="" width="${w}" height="${h}" loading="lazy" decoding="async"></button>`;
+}).join('');
 const home = JSON.parse(await readFile(new URL('src/home.json', root), 'utf8'));
 const homeFigure = `<figure class="home-figure"><img src="${esc(home.image)}"${srcset(home.image)} alt="${esc(home.alt)}" fetchpriority="high" decoding="async"><figcaption><cite>${esc(home.title)}</cite>, ${esc(home.year)} ${esc(home.note)}</figcaption></figure>`;
-await writeFile(new URL('index.html',root),template.replace('<!-- HOME -->',()=>homeFigure).replace('<!-- WORKS -->',()=>slides));
+await writeFile(new URL('index.html',root),template.replace('<!-- HOME -->',()=>homeFigure).replace('<!-- WORKS -->',()=>slides).replace('<!-- THUMBS -->',()=>thumbs));
 console.log('Generated public index:',works.length,'works');
