@@ -40,3 +40,4 @@ footer{max-width:1600px;display:flex;align-items:center;justify-content:space-be
 @media(hover:hover) and (pointer:fine){.side-nav:hover span,.side-nav:focus-visible span{opacity:1}}
 @media(max-width:650px){.side-nav{height:var(--side-height,clamp(260px,51vh,520px))}.side-prev{padding-left:12px}.side-next{padding-right:12px}}
 .slides{touch-action:pan-y}
+.is-home{display:flex;flex-direction:column;min-height:100dvh}.is-home>.site-header,.is-home>footer{width:100%}.is-home #viewer{visibility:hidden}.is-home footer{margin-top:auto}

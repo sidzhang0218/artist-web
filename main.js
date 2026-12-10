@@ -23,7 +23,7 @@ const categories = ['painting', 'sculpture', 'videophotography'];
 const names = {painting: 'Painting', sculpture: 'Sculpture', videophotography: 'Video/Photography'};
 const positions = {painting: 0, sculpture: 0, videophotography: 0};
 const viewer = document.querySelector('#viewer');
-let category = 'painting';
+let category = null; // null = home page with no artwork shown
 let activeSlide = null;
 let transition = null;
 const slideTrack = viewer.querySelector('.slides');
@@ -119,7 +119,7 @@ function render(announce = true, direction = 0, offset = 0) {
   activeSlide = list[index];
   slides.forEach(slide => { slide.hidden = slide !== activeSlide; });
   const image = list[index].querySelector('img');
-  if (image) image.loading = 'eager';
+  if (image) { image.loading = 'eager'; image.fetchPriority = 'high'; }
   // Keep adjacent works ready for browsing in either direction.
   for (const neighbor of [list[index - 1], list[index + 1]]) {
     const neighborImage = neighbor?.querySelector('img');
@@ -140,10 +140,18 @@ function render(announce = true, direction = 0, offset = 0) {
 }
 function changeCategory() {
   const hash = location.hash.slice(1);
-  category = categories.includes(hash) ? hash : 'painting';
-  render();
+  category = categories.includes(hash) ? hash : null;
+  document.body.classList.toggle('is-home', !category);
+  if (category) return render();
+  // Home: no artwork is shown or downloaded until a category is chosen.
+  if (drag) clearDrag();
+  stopTransition();
+  activeSlide = null;
+  slides.forEach(slide => { slide.hidden = true; });
+  document.querySelectorAll('nav [data-category]').forEach(link => link.removeAttribute('aria-current'));
 }
 function move(direction, offset = 0) {
+  if (!category) return;
   const proposed = positions[category] + direction;
   if (proposed < 0 || proposed >= categorySlides().length) return;
   positions[category] = proposed;
