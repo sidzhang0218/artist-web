@@ -31,3 +31,6 @@
 
 ## Phone menu
 - On phones the header menu is one row at 14px that scrolls sideways to the screen edge with a fade on the right; `showCurrentMenuItem()` in `main.js` scrolls the current category into view. The divider and grid toggle sit beside the nav inside `.header-menu` (not inside the nav), so the scrolling nav never clips the toggle.
+
+## Browsing loops
+- In single-work view, browsing wraps around within a category: after the last work comes the first, and before the first comes the last (swipe, arrow keys and side click zones). See `move()` and `loopNeighbor()` in `main.js`. Side zones hide only when a category has a single work.

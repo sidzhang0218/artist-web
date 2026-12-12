@@ -123,13 +123,13 @@ function render(announce = true, direction = 0, offset = 0) {
   const image = list[index].querySelector('img');
   if (image) { image.loading = 'eager'; image.fetchPriority = 'high'; }
   // Keep adjacent works ready for browsing in either direction.
-  for (const neighbor of [list[index - 1], list[index + 1]]) {
+  for (const neighbor of list.length > 1 ? [list[(index - 1 + list.length) % list.length], list[(index + 1) % list.length]] : []) {
     const neighborImage = neighbor?.querySelector('img');
     if (neighborImage) neighborImage.loading = 'eager';
   }
   updateThumbs(!!direction);
-  sideButtons[0].disabled = index === 0;
-  sideButtons[1].disabled = index === list.length - 1;
+  // Browsing loops: past the last work comes the first again, and before the first the last.
+  sideButtons[0].disabled = sideButtons[1].disabled = list.length < 2;
   updateSideZones();
   viewer.setAttribute('aria-label', names[category]);
   document.querySelectorAll('[data-category]').forEach(link => {
@@ -219,9 +219,9 @@ function changeCategory() {
 }
 function move(direction, offset = 0) {
   if (!category || gridMode) return;
-  const proposed = positions[category] + direction;
-  if (proposed < 0 || proposed >= categorySlides().length) return;
-  positions[category] = proposed;
+  const count = categorySlides().length;
+  if (count < 2) return;
+  positions[category] = (positions[category] + direction + count) % count;
   render(true, direction, offset);
 }
 window.addEventListener('hashchange', changeCategory);
@@ -241,6 +241,10 @@ function clearNeighbor() {
   neighbor.classList.remove('is-leaving');
   drag.neighbor = null;
 }
+function loopNeighbor(direction) {
+  const list = categorySlides();
+  return list.length > 1 ? list[(positions[category] + direction + list.length) % list.length] : null;
+}
 function clearDrag() {
   clearNeighbor();
   activeSlide?.style.removeProperty('transform');
@@ -249,7 +253,7 @@ function clearDrag() {
 }
 function dragArtwork(dx) {
   const direction = dx < 0 ? 1 : -1;
-  const neighbor = categorySlides()[positions[category] + direction];
+  const neighbor = loopNeighbor(direction);
   if (reducedMotion.matches) return;
   if (drag.neighbor !== neighbor) {
     clearNeighbor();
@@ -292,7 +296,7 @@ function finishDrag(event, cancelled=false) {
   const dx=event.changedTouches[0]?.clientX-drag.x;
   const offset=drag.offset, direction=dx<0?1:-1;
   const moved=drag.axis==='x';
-  const canMove=moved && !cancelled && Math.abs(dx)>Math.min(65,slideTrack.clientWidth*.18) && !!categorySlides()[positions[category]+direction];
+  const canMove=moved && !cancelled && Math.abs(dx)>Math.min(65,slideTrack.clientWidth*.18) && !!loopNeighbor(direction);
   if(moved) suppressSwipeClick();
   if(canMove) {
     clearDrag();
