@@ -1,6 +1,7 @@
 [
   {
     "category": "painting",
+    "slug": "studio-506",
     "title": "Studio 506",
     "year": "2026",
     "image": "./assets/artworks/studio-506.jpg",
@@ -8,6 +9,7 @@
   },
   {
     "category": "painting",
+    "slug": "town-painting-4",
     "title": "Untitled (Town painting #4)",
     "year": "2026",
     "image": "./assets/artworks/town-painting-4-canvas-edges-91c0aef9.jpg",
@@ -15,6 +17,7 @@
   },
   {
     "category": "painting",
+    "slug": "town-painting-3",
     "title": "Untitled (Town painting #3)",
     "year": "2026",
     "image": "./assets/artworks/town-painting-3.jpg",
@@ -22,6 +25,7 @@
   },
   {
     "category": "painting",
+    "slug": "town-painting-2",
     "title": "Untitled (Town painting #2)",
     "year": "2025",
     "image": "./assets/artworks/town-painting-2.jpg",
@@ -29,6 +33,7 @@
   },
   {
     "category": "painting",
+    "slug": "under-the-tree",
     "title": "Under the tree",
     "year": "2025",
     "image": "./assets/artworks/portfolio-18.jpeg",
@@ -36,6 +41,7 @@
   },
   {
     "category": "painting",
+    "slug": "to-bonnard",
     "title": "To Bonnard",
     "year": "2025",
     "image": "./assets/artworks/portfolio-17.jpeg",
@@ -43,6 +49,7 @@
   },
   {
     "category": "painting",
+    "slug": "untitled-2025",
     "title": "Untitled",
     "year": "2025",
     "image": "./assets/artworks/portfolio-16.jpeg",
@@ -50,6 +57,7 @@
   },
   {
     "category": "painting",
+    "slug": "history-class",
     "title": "Untitled (History Class)",
     "year": "2024",
     "image": "./assets/artworks/portfolio-11.jpeg",
@@ -57,6 +65,7 @@
   },
   {
     "category": "painting",
+    "slug": "slip",
     "title": "Untitled (Slip)",
     "year": "2024",
     "image": "./assets/artworks/portfolio-10.jpeg",
@@ -64,6 +73,7 @@
   },
   {
     "category": "painting",
+    "slug": "class",
     "title": "Untitled (Class)",
     "year": "2024",
     "image": "./assets/artworks/portfolio-09.jpeg",
@@ -71,6 +81,7 @@
   },
   {
     "category": "painting",
+    "slug": "noir-63x79",
     "title": "Untitled (Noir)",
     "year": "2023",
     "image": "./assets/artworks/portfolio-08.jpeg",
@@ -78,6 +89,7 @@
   },
   {
     "category": "painting",
+    "slug": "noir-63x71",
     "title": "Untitled (Noir)",
     "year": "2023",
     "image": "./assets/artworks/portfolio-07.jpeg",
@@ -85,6 +97,7 @@
   },
   {
     "category": "painting",
+    "slug": "execution",
     "title": "Untitled (Execution)",
     "year": "2023",
     "image": "./assets/artworks/portfolio-04.jpeg",
@@ -92,6 +105,7 @@
   },
   {
     "category": "painting",
+    "slug": "wish",
     "title": "Wish",
     "year": "2023",
     "image": "./assets/artworks/portfolio-01.jpeg",
@@ -99,6 +113,7 @@
   },
   {
     "category": "sculpture",
+    "slug": "untitled-2026-02",
     "title": "Untitled",
     "year": "2026",
     "image": "./assets/artworks/2026-02.jpeg",
@@ -106,6 +121,7 @@
   },
   {
     "category": "sculpture",
+    "slug": "untitled-2026-01",
     "title": "Untitled",
     "year": "2026",
     "image": "./assets/artworks/2026-01.jpeg",
@@ -113,6 +129,7 @@
   },
   {
     "category": "sculpture",
+    "slug": "slash",
     "title": "Slash",
     "year": "2025",
     "image": "./assets/artworks/slash-c51b0407.png",
@@ -120,6 +137,7 @@
   },
   {
     "category": "sculpture",
+    "slug": "untitled-2025",
     "title": "Untitled",
     "year": "2025",
     "image": "./assets/artworks/portfolio-25.jpeg",
@@ -127,6 +145,7 @@
   },
   {
     "category": "sculpture",
+    "slug": "belly-man",
     "title": "Belly Man",
     "year": "2025",
     "image": "./assets/artworks/portfolio-24.jpeg",
@@ -134,6 +153,7 @@
   },
   {
     "category": "sculpture",
+    "slug": "boys-and-girls",
     "title": "Boys and Girls",
     "year": "2024",
     "image": "./assets/artworks/portfolio-23.jpeg",
@@ -141,6 +161,7 @@
   },
   {
     "category": "sculpture",
+    "slug": "right-before-you-exploit-me",
     "title": "Right Before You Exploit Me",
     "year": "2024",
     "image": "./assets/artworks/portfolio-22.jpeg",
@@ -148,6 +169,7 @@
   },
   {
     "category": "videophotography",
+    "slug": "close-to-you",
     "title": "Close to You",
     "year": "2026",
     "details": "Single-channel video of still photographs, silent",
@@ -155,6 +177,7 @@
   },
   {
     "category": "videophotography",
+    "slug": "shed",
     "title": "Shed",
     "year": "2025",
     "details": "Single-channel video, sound",
@@ -162,14 +185,15 @@
   },
   {
     "category": "videophotography",
+    "slug": "including-me",
     "title": "Including Me",
     "year": "2025",
     "details": "Single-channel video of still photographs, silent",
-    "youtubeId": "t0OuWbJTce8",
-    "youtubeTimestamp": "t=215s"
+    "youtubeId": "t0OuWbJTce8"
   },
   {
     "category": "videophotography",
+    "slug": "reviving",
     "title": "Reviving",
     "year": "2025",
     "details": "Single-channel video, sound",
@@ -177,6 +201,7 @@
   },
   {
     "category": "videophotography",
+    "slug": "every-day-is-the-last-day",
     "title": "Every day is the last day",
     "year": "2024",
     "details": "Single-channel video of still photographs, silent",

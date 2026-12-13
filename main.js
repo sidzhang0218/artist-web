@@ -119,6 +119,9 @@ function render(announce = true, direction = 0, offset = 0) {
   const list = categorySlides();
   const index = positions[category];
   activeSlide = list[index];
+  // Keep the address shareable without adding a history entry for each swipe.
+  const hash = '#' + category + '/' + (gridMode ? 'grid' : activeSlide.dataset.slug);
+  if (location.hash !== hash) history.replaceState(history.state, '', hash);
   slides.forEach(slide => { slide.hidden = slide !== activeSlide; });
   const image = list[index].querySelector('img');
   if (image) { image.loading = 'eager'; image.fetchPriority = 'high'; }
@@ -164,17 +167,35 @@ function updateThumbs(animate = false) {
 const gridItems = [...document.querySelectorAll('.grid-item')];
 const viewToggle = document.querySelector('.view-toggle');
 let gridMode = false;
-function setView(grid, rerender = true) {
+history.scrollRestoration = 'manual';
+function setView(grid) {
   gridMode = grid;
   document.body.classList.toggle('grid-mode', grid);
   viewToggle.setAttribute('aria-label', grid ? 'Show one work at a time' : 'Show all works as a grid');
-  if (category && rerender) render(false);
 }
-viewToggle.addEventListener('click', () => setView(!gridMode));
-for (const item of gridItems) item.addEventListener('click', () => {
+
+function openFromGrid(item) {
+  // Save the grid before hiding it, while its scroll range still exists.
+  history.replaceState({gridY: scrollY, selected: item.hash, width: innerWidth}, '');
+  history.pushState({fromGrid: true}, '', item.hash);
   positions[category] = Number(item.dataset.index);
   setView(false);
+  render();
   scrollTo({top: 0});
+}
+viewToggle.addEventListener('click', () => {
+  if (gridMode) return openFromGrid(gridItems.find(item =>
+    item.dataset.grid === category && Number(item.dataset.index) === positions[category]));
+  if (history.state?.fromGrid) return history.back();
+  history.pushState(null, '', '#' + category + '/grid');
+  setView(true);
+  render(false);
+  scrollTo({top: 0});
+});
+for (const item of gridItems) item.addEventListener('click', event => {
+  if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  openFromGrid(item);
 });
 // Desktop: the mouse wheel and a click-drag scroll the strip sideways (trackpads do natively).
 thumbStrip.addEventListener('wheel', event => {
@@ -206,10 +227,25 @@ for (const button of thumbButtons) button.addEventListener('click', () => {
   render(true, target > from ? 1 : -1);
 });
 function changeCategory() {
-  const hash = location.hash.slice(1);
+  const [hash, slug] = location.hash.slice(1).split('/');
   category = categories.includes(hash) ? hash : null;
   document.body.classList.toggle('is-home', !category);
-  if (category) return render();
+  if (category) {
+    // Legacy category links keep the current view. A work link always opens that work.
+    if (slug) {
+      setView(slug === 'grid');
+      if (!gridMode) positions[category] = Math.max(0, categorySlides().findIndex(s => s.dataset.slug === slug));
+    }
+    render();
+    const saved = gridMode && history.state;
+    scrollTo({top: saved?.gridY ?? 0});
+    if (saved?.selected) {
+      const item = gridItems.find(item => item.hash === saved.selected);
+      if (saved.width !== innerWidth) item?.scrollIntoView({block: 'center'});
+      item?.focus({preventScroll: true});
+    }
+    return;
+  }
   // Home: no artwork is shown or downloaded until a category is chosen.
   if (drag) clearDrag();
   stopTransition();
