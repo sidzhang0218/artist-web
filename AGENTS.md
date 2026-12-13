@@ -34,3 +34,8 @@
 
 ## Browsing loops
 - In single-work view, browsing wraps around within a category: after the last work comes the first, and before the first comes the last (swipe, arrow keys and side click zones). See `move()` and `loopNeighbor()` in `main.js`. Side zones hide only when a category has a single work.
+
+## Work links
+- Every entry in `src/works.json` needs a `slug`: lowercase letters, digits and single hyphens (e.g. `to-bonnard`), unique within its category, and never `grid`. `npm run render` stops with "Invalid or duplicate work link" if one is missing or repeated. Keep a slug unchanged when renaming a work or replacing its image, so shared links keep working.
+- Addresses: `#painting/to-bonnard` opens that work; `#painting/grid` opens the grid; plain `#painting` (older links) keeps the current view. `main.js` keeps the address in step while browsing (`history.replaceState`, no extra Back steps). Opening a work from the grid adds one history entry, so Back returns to the grid at the same scroll position.
+- The private Archive has its own links: `https://sidzhang.com/archive/#work/<id>` (the work's 32-hex `id` in the archive repository) opens that work right after the password.
