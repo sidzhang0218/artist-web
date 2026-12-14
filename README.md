@@ -13,3 +13,13 @@ GitHub Pages publishes the repository root to https://sidzhang.com/.
 - Commit source changes and regenerated index to main; the existing Pages deployment publishes them.
 
 Do not commit private archive files, runtime data, or passwords here. Full offline preview can use the companion private workspace.
+
+## Before publishing
+
+Use Node 22, run `npm run render`, review and stage the generated index, then run `npm run build` and `node scripts/check.mjs`. Verify the commit against the previous main commit using `BASE_SHA=<previous-commit> node scripts/check.mjs`. Only stage intended public files. Check unpublished material before pushing, including images not displayed on the website.
+
+For interaction tests install Playwright 1.56.1 in a temporary directory and run `NODE_PATH=<temporary-directory>/node_modules node scripts/browser.cjs` with Chrome installed or CHROME_BIN pointing to Chromium. Both phone and desktop tests run offline against dist. GitHub Actions repeats these checks on pushes and pull requests. The workflow reports problems independently of Pages, so always check both results.
+
+## Recovery
+
+Use `git revert <bad-commit>` from an up-to-date main branch, rebuild and verify the resulting index, then push the revert. Never force-push. Check the homepage, an existing work URL, Back from the gallery and the login entrance on sidzhang.com. Keep CNAME and the domain settings intact. Contact the owner before intentionally retiring a link.
