@@ -6,6 +6,12 @@ const works = JSON.parse(read('src/works.json'));
 const link = w => w.category + '/' + w.slug;
 const links = new Set(works.map(link));
 assert.equal(links.size,works.length);
+// Works removed on purpose. Their old links fall back to the category; never reuse them for another work.
+const retired = new Set(JSON.parse(read('src/retired-links.json')));
+for(const old of retired){
+  assert.match(old,/^(painting|sculpture|videophotography)\/[a-z0-9]+(-[a-z0-9]+)*$/,'Malformed retired link: '+old);
+  assert.ok(!links.has(old),'Retired link is in use again: '+old+'. Choose a new slug, or remove it from src/retired-links.json if this is the same work coming back.');
+}
 for(const work of works){
   assert.ok(['painting','sculpture','videophotography'].includes(work.category));
   if(!work.youtubeId) assert.ok(/^\.\/assets\/artworks\//.test(work.image) && existsSync(work.image),link(work));
@@ -16,7 +22,7 @@ if(base && !/^0+$/.test(base)){
   assert.match(base,/^[a-f0-9]{40}$/);
   const git=(...args)=>execFileSync('git',args,{encoding:'utf8'});
   const previous=JSON.parse(git('show',base+':src/works.json'));
-  for(const old of previous) assert.ok(links.has(link(old)), 'Removed public link: '+link(old));
+  for(const old of previous) assert.ok(links.has(link(old)) || retired.has(link(old)), 'Removed public link: '+link(old)+'. To remove this work on purpose, add "'+link(old)+'" to src/retired-links.json.');
   const changed=git('diff','--name-only','--diff-filter=ACMRT','-z',base,'HEAD').split('\0').filter(Boolean);
   for(const path of changed){
     assert.ok(!/(^|\/)(?:\.env(?:\..*)?|\.dev\.vars.*|images|drizzle|data|private)(?:\/|$)|\.(?:sql|sqlite|db|pem|key|zip)$/i.test(path),'Review non-public file: '+path);
