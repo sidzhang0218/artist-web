@@ -18,7 +18,8 @@ for(const work of works){
 }
 assert.ok(!works.find(w=>w.youtubeId==='t0OuWbJTce8')?.youtubeTimestamp);
 const base=process.env.BASE_SHA;
-if(base && !/^0+$/.test(base)){
+if(process.env.GITHUB_ACTIONS==='true' || base!==undefined){
+  assert.ok(base && !/^0+$/.test(base),'Missing last-published commit. Refusing to skip removal checks.');
   assert.match(base,/^[a-f0-9]{40}$/);
   const git=(...args)=>execFileSync('git',args,{encoding:'utf8'});
   const previous=JSON.parse(git('show',base+':src/works.json'));

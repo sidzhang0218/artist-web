@@ -9,6 +9,8 @@ concurrency:
   cancel-in-progress: false
 jobs:
   verify:
+    outputs:
+      baseline: ${{ steps.baseline.outputs.sha }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -20,9 +22,18 @@ jobs:
         with:
           node-version: 22
       - run: npm run build && git diff --exit-code -- index.html
+      - name: Find the last successful release
+        id: baseline
+        run: |
+          base=$(git rev-parse --verify 'refs/remotes/origin/last-published^{commit}')
+          if [[ "$GITHUB_REF" == refs/heads/main ]]; then
+            git merge-base --is-ancestor "$base" "$GITHUB_SHA"
+          fi
+          echo "Checking against published commit $base"
+          echo "sha=$base" >> "$GITHUB_OUTPUT"
       - run: node scripts/check.mjs
         env:
-          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+          BASE_SHA: ${{ steps.baseline.outputs.sha }}
       - run: npm install --prefix "$RUNNER_TEMP/browser" --ignore-scripts --no-audit --no-fund playwright@1.56.1
       - run: NODE_PATH="$RUNNER_TEMP/browser/node_modules" node scripts/browser.cjs
       # The tested dist/ folder is exactly what goes live.
@@ -36,11 +47,34 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
+      contents: write
       pages: write
       id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      - name: Block stale releases and retries
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CHECKED_BASE: ${{ needs.verify.outputs.baseline }}
+        run: |
+          ref() { gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/$1" --jq '.object.sha'; }
+          [[ "$(ref main)" == "$GITHUB_SHA" ]] || { echo '::error::Run the latest main commit.'; exit 1; }
+          [[ -n "$CHECKED_BASE" && "$(ref last-published)" == "$CHECKED_BASE" ]] || { echo '::error::Release baseline changed. Re-run all checks.'; exit 1; }
       - id: deployment
         uses: actions/deploy-pages@v5
+      - name: Record the successfully published commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for delay in 2 4 8; do
+            if saved=$(gh api --method PATCH "repos/$GITHUB_REPOSITORY/git/refs/heads/last-published" \
+              -f sha="$GITHUB_SHA" -F force=false --jq '.object.sha') && [[ "$saved" == "$GITHUB_SHA" ]]; then
+              echo "Published baseline is $saved"
+              exit 0
+            fi
+            sleep "$delay"
+          done
+          echo '::error::Deployment succeeded but the baseline update failed. Verify the live commit and repair last-published before another release.'
+          exit 1

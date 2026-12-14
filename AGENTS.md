@@ -45,3 +45,4 @@
 - A push to main goes live only after every check passes. If a check fails, nothing is published and the previous version stays live. Run the checks in README before pushing, then confirm **Actions → Check and publish** is green.
 - Keep the previous public links intact. Review every removed URL, unreferenced image or restricted file warning. A file in this repository is public even when it has no link from the site.
 - Update this guide, the README and relevant tests with lasting changes. Keep tests independent of the number of works.
+- Compare releases (including manual runs) with `origin/last-published`. Only the production workflow advances this branch, after a successful deployment. Never use a failed push, the previous commit or a backup as the baseline. Keep the preflight check for stale retries. See README for recovery.
