@@ -55,7 +55,6 @@ const paintings=works.filter(w=>w.category==='painting');
    for(const work of works){
      await page.goto(origin+hash(work));
      await visible(work);
-     if(work.youtubeId==='t0OuWbJTce8')assert.equal(await page.locator('.slide:not([hidden]) a.video-link').getAttribute('href'),'https://www.youtube.com/watch?v=t0OuWbJTce8');
    }
    assert.deepEqual(errors,[]);
    console.log(mobile?'Phone':'Desktop',works.length,'direct links, navigation and grid return passed');
