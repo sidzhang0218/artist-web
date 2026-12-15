@@ -5,7 +5,8 @@
     "title": "Studio 506",
     "year": "2026",
     "image": "./assets/artworks/studio-506.jpg",
-    "details": "Acrylic on canvas · 65 × 81.5 inches"
+    "details": "Acrylic on canvas · 65 × 81.5 inches",
+    "archiveId": "77b3d2ca96db14a5cdaeb0db8f5e8110"
   },
   {
     "category": "painting",
@@ -13,7 +14,8 @@
     "title": "Untitled (Town painting #4)",
     "year": "2026",
     "image": "./assets/artworks/town-painting-4-canvas-edges-91c0aef9.jpg",
-    "details": "Acrylic on canvas · 73 × 86 inches"
+    "details": "Acrylic on canvas · 73 × 86 inches",
+    "archiveId": "395131f69b1a70c3b657acd8e9203d88"
   },
   {
     "category": "painting",
@@ -21,7 +23,8 @@
     "title": "Untitled (Town painting #3)",
     "year": "2026",
     "image": "./assets/artworks/town-painting-3.jpg",
-    "details": "Acrylic on canvas · 65 × 69.5 inches"
+    "details": "Acrylic on canvas · 65 × 69.5 inches",
+    "archiveId": "8d8251baf8d60281eb395c9200e4ce22"
   },
   {
     "category": "painting",
@@ -29,7 +32,8 @@
     "title": "Untitled (Town painting #2)",
     "year": "2025",
     "image": "./assets/artworks/town-painting-2.jpg",
-    "details": "Acrylic on canvas · 65 × 79 inches"
+    "details": "Acrylic on canvas · 65 × 79 inches",
+    "archiveId": "98dc5df27c0f9786ab7839c458134de1"
   },
   {
     "category": "painting",
@@ -37,7 +41,8 @@
     "title": "Under the tree",
     "year": "2025",
     "image": "./assets/artworks/portfolio-18.jpeg",
-    "details": "Acrylic on canvas · 65 × 80.5 inches"
+    "details": "Acrylic on canvas · 65 × 80.5 inches",
+    "archiveId": "d8b69f86821858eed915431167d5904e"
   },
   {
     "category": "painting",
@@ -45,7 +50,8 @@
     "title": "To Bonnard",
     "year": "2025",
     "image": "./assets/artworks/portfolio-17.jpeg",
-    "details": "Acrylic on canvas · 65 × 79 inches"
+    "details": "Acrylic on canvas · 65 × 79 inches",
+    "archiveId": "c63d2fcfb1c4244e8473a5f478c2716e"
   },
   {
     "category": "painting",
@@ -53,7 +59,8 @@
     "title": "Untitled",
     "year": "2025",
     "image": "./assets/artworks/portfolio-16.jpeg",
-    "details": "Acrylic on canvas · 65 × 93 inches"
+    "details": "Acrylic on canvas · 65 × 93 inches",
+    "archiveId": "e6a76d916e4085fb8772ebbfe60924ef"
   },
   {
     "category": "painting",
@@ -61,7 +68,8 @@
     "title": "Untitled (History Class)",
     "year": "2024",
     "image": "./assets/artworks/portfolio-11.jpeg",
-    "details": "Acrylic on canvas · 73 × 92 inches"
+    "details": "Acrylic on canvas · 73 × 92 inches",
+    "archiveId": "4ee718b9dbae42f3c6f402e84eb6eae8"
   },
   {
     "category": "painting",
@@ -69,7 +77,8 @@
     "title": "Untitled (Slip)",
     "year": "2024",
     "image": "./assets/artworks/portfolio-10.jpeg",
-    "details": "Acrylic on canvas · 65 × 72.5 inches"
+    "details": "Acrylic on canvas · 65 × 72.5 inches",
+    "archiveId": "743a116f80ba45c9221f0c42c182ff5e"
   },
   {
     "category": "painting",
@@ -77,7 +86,8 @@
     "title": "Untitled (Class)",
     "year": "2024",
     "image": "./assets/artworks/portfolio-09.jpeg",
-    "details": "Acrylic on canvas · 73 × 125 inches"
+    "details": "Acrylic on canvas · 73 × 125 inches",
+    "archiveId": "eb76829d4b537cfc43917b5648438e12"
   },
   {
     "category": "painting",
@@ -85,7 +95,8 @@
     "title": "Untitled (Noir)",
     "year": "2023",
     "image": "./assets/artworks/portfolio-08.jpeg",
-    "details": "Acrylic on canvas · 65 × 82 inches"
+    "details": "Acrylic on canvas · 65 × 82 inches",
+    "archiveId": "74802292e893bd833a7b5b8a2bed1019"
   },
   {
     "category": "painting",
@@ -93,7 +104,8 @@
     "title": "Untitled (Noir)",
     "year": "2023",
     "image": "./assets/artworks/portfolio-07.jpeg",
-    "details": "Acrylic on canvas · 65 × 71 inches"
+    "details": "Acrylic on canvas · 65 × 71 inches",
+    "archiveId": "a69a4b2ec7b413cf8e82e1c523db3c0a"
   },
   {
     "category": "painting",
@@ -101,7 +113,8 @@
     "title": "Untitled (Execution)",
     "year": "2023",
     "image": "./assets/artworks/portfolio-04.jpeg",
-    "details": "Acrylic on canvas · 73 × 87 inches"
+    "details": "Acrylic on canvas · 73 × 87 inches",
+    "archiveId": "847e1cdc33790c2dd7cd0fcd2e44a8d4"
   },
   {
     "category": "painting",
@@ -109,7 +122,8 @@
     "title": "Wish",
     "year": "2023",
     "image": "./assets/artworks/portfolio-01.jpeg",
-    "details": "Acrylic on canvas · 65 × 84 inches"
+    "details": "Acrylic on canvas · 65 × 84 inches",
+    "archiveId": "50a249d2a2372403b69568f3cf7eceb3"
   },
   {
     "category": "sculpture",
@@ -117,7 +131,8 @@
     "title": "Untitled",
     "year": "2026",
     "image": "./assets/artworks/2026-02.jpeg",
-    "details": ""
+    "details": "",
+    "archiveId": "f8a306af444f5bf3a51014d623294587"
   },
   {
     "category": "sculpture",
@@ -125,7 +140,8 @@
     "title": "Untitled",
     "year": "2026",
     "image": "./assets/artworks/2026-01.jpeg",
-    "details": ""
+    "details": "",
+    "archiveId": "e2ed03c83da508612f3e19a7fa603216"
   },
   {
     "category": "sculpture",
@@ -133,7 +149,8 @@
     "title": "Slash",
     "year": "2025",
     "image": "./assets/artworks/slash-c51b0407.png",
-    "details": "Diet coke, evian water bottles, sex toys and calvin klein clothes"
+    "details": "Diet coke, evian water bottles, sex toys and calvin klein clothes",
+    "archiveId": "2337153f51effd83ca9ff1dfbb4239a1"
   },
   {
     "category": "sculpture",
@@ -141,7 +158,8 @@
     "title": "Untitled",
     "year": "2025",
     "image": "./assets/artworks/portfolio-25.jpeg",
-    "details": "Wire, flags, whip"
+    "details": "Wire, flags, whip",
+    "archiveId": "5c295c080400ffb356a434fd9778d69c"
   },
   {
     "category": "sculpture",
@@ -149,7 +167,8 @@
     "title": "Belly Man",
     "year": "2025",
     "image": "./assets/artworks/portfolio-24.jpeg",
-    "details": "Calvin klein polo and poland spring bottles"
+    "details": "Calvin klein polo and poland spring bottles",
+    "archiveId": "54cb03a761f21d9323e6b947aef4fd6c"
   },
   {
     "category": "sculpture",
@@ -157,7 +176,8 @@
     "title": "Boys and Girls",
     "year": "2024",
     "image": "./assets/artworks/portfolio-23.jpeg",
-    "details": "Diapers, evian water bottles"
+    "details": "Diapers, evian water bottles",
+    "archiveId": "4ba8b3359c36b7a8d57cb7b971b5baf9"
   },
   {
     "category": "sculpture",
@@ -165,7 +185,8 @@
     "title": "Right Before You Exploit Me",
     "year": "2024",
     "image": "./assets/artworks/portfolio-22.jpeg",
-    "details": "Nylon, clips, towel, napkin"
+    "details": "Nylon, clips, towel, napkin",
+    "archiveId": "c8b2c63e37562e294afcf75fb91ea21f"
   },
   {
     "category": "videophotography",
@@ -173,7 +194,8 @@
     "title": "Close to You",
     "year": "2026",
     "details": "Single-channel video of still photographs, silent",
-    "youtubeId": "cOcRJORdtuM"
+    "youtubeId": "cOcRJORdtuM",
+    "archiveId": "a9371cf46a39c0f29680263b070edf75"
   },
   {
     "category": "videophotography",
@@ -181,7 +203,8 @@
     "title": "Shed",
     "year": "2025",
     "details": "Single-channel video, sound",
-    "youtubeId": "f9824CbxrWY"
+    "youtubeId": "f9824CbxrWY",
+    "archiveId": "032885f692f16f0a9c449ff17b226d59"
   },
   {
     "category": "videophotography",
@@ -189,7 +212,8 @@
     "title": "Including Me",
     "year": "2025",
     "details": "Single-channel video of still photographs, silent",
-    "youtubeId": "t0OuWbJTce8"
+    "youtubeId": "t0OuWbJTce8",
+    "archiveId": "406c42fe6005c7a7dc22e30efa9e5e27"
   },
   {
     "category": "videophotography",
@@ -197,7 +221,8 @@
     "title": "Reviving",
     "year": "2025",
     "details": "Single-channel video, sound",
-    "youtubeId": "sEiqZGv_w40"
+    "youtubeId": "sEiqZGv_w40",
+    "archiveId": "f34f0fbce773b9fc3a9268714144b2da"
   },
   {
     "category": "videophotography",
@@ -205,6 +230,7 @@
     "title": "Every day is the last day",
     "year": "2024",
     "details": "Single-channel video of still photographs, silent",
-    "youtubeId": "ubEmqO6jULE"
+    "youtubeId": "ubEmqO6jULE",
+    "archiveId": "22de8b221eda1da632a88e9bdb5be23e"
   }
 ]

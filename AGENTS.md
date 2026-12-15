@@ -9,14 +9,14 @@ Public portfolio of the artist Sid Zhang. GitHub `main` is the source of truth: 
 - Keep the existing design, artwork data and features. Change only what was asked.
 
 ## Common tasks
-- **Add a work:** put the image in `assets/artworks/`, add an entry to `src/works.json` (`category` painting / sculpture / videophotography, `slug`, `title`, `year`, `image`, `details`; a video has `youtubeId` instead of `image`), commit, push.
-- **Edit a title or details:** change `src/works.json`, push.
+- **Add a work:** put the image in `assets/artworks/`, add an entry to `src/works.json` (`category` painting / sculpture / videophotography, `slug`, `title`, `year`, `image`, `details`; a video has `youtubeId` instead of `image`), commit, push. A work that is in the Archive is easier to add with the Archive's Edit box "On sidzhang.com", which also removes it.
+- **Edit a title or details:** change `src/works.json`, push. A work with `archiveId` takes its title, year and details from the private Archive: change them there, in Edit (a direct change here is replaced within the hour).
 - **Reorder:** the order on the site is the order in `src/works.json`.
 - **Remove a work:** delete its entry and its image files (if no other work uses them), push.
 - **Change the home image:** `src/home.json` (image in `assets/home/`).
 
 ## Files
-- `src/works.json` artwork data; `src/index.template.html` page shell. `index.html` is generated (not tracked): GitHub runs `scripts/make-webp.py` (web copies, sizes) and `npm run build`. To preview locally: `python3 scripts/make-webp.py` (needs Pillow), then `npm run dev`.
+- `src/works.json` artwork data (`archiveId` links a work to the Archive; keep it); `src/index.template.html` page shell. `index.html` is generated (not tracked): GitHub runs `scripts/make-webp.py` (web copies, sizes) and `npm run build`. To preview locally: `python3 scripts/make-webp.py` (needs Pillow), then `npm run dev`.
 - `main.js` browsing, grid, touch and links; `style.css` layout; `archive/index.html` the Archive password page (it shows the private Archive in a frame; keep the form and the `#work/<id>` link handling).
 - `scripts/check.mjs` and `scripts/browser.cjs` are the automatic checks; `npm run build` makes `dist/`.
 
