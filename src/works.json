@@ -11,7 +11,7 @@
   {
     "category": "painting",
     "slug": "town-painting-4",
-    "title": "Untitled (Town painting #4)",
+    "title": "Untitled (Town Painting #4)",
     "year": "2026",
     "image": "./assets/artworks/town-painting-4-canvas-edges-91c0aef9.jpg",
     "details": "Acrylic on canvas · 73 × 86 inches",
@@ -20,7 +20,7 @@
   {
     "category": "painting",
     "slug": "town-painting-3",
-    "title": "Untitled (Town painting #3)",
+    "title": "Untitled (Town Painting #3)",
     "year": "2026",
     "image": "./assets/artworks/town-painting-3.jpg",
     "details": "Acrylic on canvas · 65 × 69.5 inches",
@@ -29,7 +29,7 @@
   {
     "category": "painting",
     "slug": "town-painting-2",
-    "title": "Untitled (Town painting #2)",
+    "title": "Untitled (Town Painting #2)",
     "year": "2025",
     "image": "./assets/artworks/town-painting-2.jpg",
     "details": "Acrylic on canvas · 65 × 79 inches",
@@ -128,7 +128,7 @@
   {
     "category": "sculpture",
     "slug": "untitled-2026-02",
-    "title": "Untitled",
+    "title": "Untitled (Light life)",
     "year": "2026",
     "image": "./assets/artworks/2026-02.jpeg",
     "details": "",
@@ -137,7 +137,7 @@
   {
     "category": "sculpture",
     "slug": "untitled-2026-01",
-    "title": "Untitled",
+    "title": "Untitled (Inject)",
     "year": "2026",
     "image": "./assets/artworks/2026-01.jpeg",
     "details": "",
