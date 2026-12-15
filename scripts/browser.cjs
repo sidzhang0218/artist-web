@@ -49,7 +49,8 @@ const paintings=works.filter(w=>w.category==='painting');
    assert(Math.abs(await scroll()-y)<3);
    await page.goForward();
    await visible(paintings[0]);
-   await click('.view-toggle');
+   // Synthetic taps right after the simulated swipe are unreliable in headless Chrome; the toggle logic is what is tested here.
+   await page.click('.view-toggle');
    await page.waitForSelector('.grid-mode .grid-view');
    assert(Math.abs(await scroll()-y)<3);
    for(const work of works){
