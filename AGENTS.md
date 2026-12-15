@@ -3,20 +3,20 @@
 Public portfolio of the artist Sid Zhang. GitHub `main` is the source of truth: every push to main is checked and then published automatically (`.github/workflows/check.yml` → GitHub Pages). Only `dist/` (built by `scripts/build.mjs`) goes live. The private Archive is a separate private repository, `sidzhang0218/artist-archive`.
 
 ## Keep it simple
-- This is a personal artist website. Keep everyday changes quick: edit, run `npm run render`, commit, push. GitHub runs the checks; don't repeat them by hand or wait for the deploy unless the owner asks.
+- This is a personal artist website. Keep everyday changes quick: edit, commit, push. GitHub makes the page and the web copies of images, then runs the checks; don't repeat them by hand or wait for the deploy unless the owner asks.
 - Be strict only about what can't be undone: this repository is public (every file, linked or not), so never put private Archive works, passwords or personal data here.
 - Don't add new checks, workflows, branches or processes unless the owner asks. A content mistake is fixed by another push or `git revert`.
 - Keep the existing design, artwork data and features. Change only what was asked.
 
 ## Common tasks
-- **Add a work:** put the image in `assets/artworks/`, run `python3 scripts/make-webp.py` (needs Pillow), add an entry to `src/works.json` (`category` painting / sculpture / videophotography, `slug`, `title`, `year`, `image`, `details`; a video has `youtubeId` instead of `image`), run `npm run render`, commit, push.
-- **Edit a title or details:** change `src/works.json`, run `npm run render`, push.
+- **Add a work:** put the image in `assets/artworks/`, add an entry to `src/works.json` (`category` painting / sculpture / videophotography, `slug`, `title`, `year`, `image`, `details`; a video has `youtubeId` instead of `image`), commit, push.
+- **Edit a title or details:** change `src/works.json`, push.
 - **Reorder:** the order on the site is the order in `src/works.json`.
-- **Remove a work:** delete its entry and its image files (if no other work uses them), run `npm run render`, push.
+- **Remove a work:** delete its entry and its image files (if no other work uses them), push.
 - **Change the home image:** `src/home.json` (image in `assets/home/`).
 
 ## Files
-- `src/works.json` artwork data; `src/index.template.html` page shell. `npm run render` writes the tracked `index.html`; never edit it by hand.
+- `src/works.json` artwork data; `src/index.template.html` page shell. `index.html` is generated (not tracked): GitHub runs `scripts/make-webp.py` (web copies, sizes) and `npm run build`. To preview locally: `python3 scripts/make-webp.py` (needs Pillow), then `npm run dev`.
 - `main.js` browsing, grid, touch and links; `style.css` layout; `archive/index.html` the Archive password page (it shows the private Archive in a frame; keep the form and the `#work/<id>` link handling).
 - `scripts/check.mjs` and `scripts/browser.cjs` are the automatic checks; `npm run build` makes `dist/`.
 
