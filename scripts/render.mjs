@@ -33,7 +33,8 @@ const indexed = works.map(work => ({work, index: counts[work.category] = (counts
 const sizes = existsSync(new URL('assets/artworks/web/sizes.json', root)) ? JSON.parse(await readFile(new URL('assets/artworks/web/sizes.json', root), 'utf8')) : {};
 const ratio = work => { const [w, h] = work.youtubeId ? [16, 9] : sizes[work.image] ?? [4, 3]; return Math.min(2.4, Math.max(.45, w / h)).toFixed(3); };
 const thumbs = indexed.map(({work, index}) => `<button class="thumb" type="button" style="--r:${ratio(work)}" data-thumb="${esc(work.category)}" data-index="${index}" aria-label="${esc(work.title)}, ${esc(work.year)}" hidden></button>`).join('');
-const gridSizes = '(max-width: 650px) 88vw, min(28vw, 450px)';
+// Grid images are at most about 360px wide on desktop (height clamp(150px,19.74vw,320px)), so 800w copies suffice there.
+const gridSizes = '(max-width: 650px) 88vw, min(25vw, 360px)';
 const grid = indexed.map(({work, index}) => {
   const dimensions = sizes[work.image];
   const aspect = dimensions ? ` style="aspect-ratio:auto ${dimensions.join('/')}"` : '';

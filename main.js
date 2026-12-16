@@ -123,12 +123,15 @@ function render(announce = true, direction = 0, offset = 0) {
   const hash = '#' + category + '/' + (gridMode ? 'grid' : activeSlide.dataset.slug);
   if (location.hash !== hash) history.replaceState(history.state, '', hash);
   slides.forEach(slide => { slide.hidden = slide !== activeSlide; });
-  const image = list[index].querySelector('img');
-  if (image) { image.loading = 'eager'; image.fetchPriority = 'high'; }
-  // Keep adjacent works ready for browsing in either direction.
-  for (const neighbor of list.length > 1 ? [list[(index - 1 + list.length) % list.length], list[(index + 1) % list.length]] : []) {
-    const neighborImage = neighbor?.querySelector('img');
-    if (neighborImage) neighborImage.loading = 'eager';
+  // In the grid nothing of the single view shows, so its images stay lazy until a work is opened.
+  if (!gridMode) {
+    const image = list[index].querySelector('img');
+    if (image) { image.loading = 'eager'; image.fetchPriority = 'high'; }
+    // Keep adjacent works ready for browsing in either direction.
+    for (const neighbor of list.length > 1 ? [list[(index - 1 + list.length) % list.length], list[(index + 1) % list.length]] : []) {
+      const neighborImage = neighbor?.querySelector('img');
+      if (neighborImage) neighborImage.loading = 'eager';
+    }
   }
   updateThumbs(!!direction);
   // Browsing loops: past the last work comes the first again, and before the first the last.
