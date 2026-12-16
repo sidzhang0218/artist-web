@@ -16,7 +16,7 @@ Public portfolio of the artist Sid Zhang. GitHub `main` is the source of truth: 
 - **Change the home image:** `src/home.json` (image in `assets/home/`).
 
 ## Files
-- `src/works.json` artwork data (`archiveId` links a work to the Archive; keep it); `src/index.template.html` page shell. `index.html` is generated (not tracked): GitHub runs `scripts/make-webp.py` (web copies, sizes) and `npm run build`. To preview locally: `python3 scripts/make-webp.py` (needs Pillow), then `npm run dev`.
+- `src/works.json` artwork data (`archiveId` links a work to the Archive; keep it); `src/index.template.html` page shell. `index.html` and the web copies in `assets/artworks/web/` are generated (not tracked): GitHub runs `scripts/make-webp.py` (web copies, sizes) and `npm run build` on every publish, so replacing an image file is enough. To preview locally: `python3 scripts/make-webp.py` (needs Pillow), then `npm run dev`.
 - `main.js` browsing, grid, touch and links; `style.css` layout; `archive/index.html` the Archive password page (it shows the private Archive in a frame; keep the form and the `#work/<id>` link handling).
 - `scripts/check.mjs` and `scripts/browser.cjs` are the automatic checks; `npm run build` makes `dist/`.
 

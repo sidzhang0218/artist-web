@@ -1,6 +1,7 @@
 """Create responsive WebP copies of public artwork images.
 
-Run: python3 scripts/make-webp.py  (requires Pillow). Existing copies are kept.
+Run: python3 scripts/make-webp.py  (requires Pillow). GitHub runs it on every publish, so the copies
+are not tracked; locally a copy is remade when its original is newer.
 Output: assets/artworks/web/<name>-<width>.webp plus manifest.json and sizes.json, read by scripts/render.mjs.
 """
 import json, pathlib
@@ -29,7 +30,7 @@ for work in works:
         manifest[image] = [[f'./{out.relative_to(root).as_posix()}/{source.stem}-{width}.webp', width] for width in widths]
         for width in widths:
             target = out / f'{source.stem}-{width}.webp'
-            if target.exists():
+            if target.exists() and target.stat().st_mtime >= source.stat().st_mtime:
                 continue
             copy = picture if picture.width <= width else picture.resize((width, round(picture.height * width / picture.width)), Image.LANCZOS)
             copy.save(target, 'WEBP', quality=82, method=6, icc_profile=icc)
