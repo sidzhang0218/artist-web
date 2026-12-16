@@ -10,6 +10,7 @@ Public portfolio of the artist Sid Zhang. GitHub `main` is the source of truth: 
 
 ## Common tasks
 - **Add a work:** put the image in `assets/artworks/`, add an entry to `src/works.json` (`category` painting / sculpture / videophotography, `slug`, `title`, `year`, `image`, `details`; a video has `youtubeId` instead of `image`), commit, push. A work that is in the Archive is easier to add with the Archive's Edit box "On sidzhang.com", which also removes it.
+- **Several photos of one work:** `image` is the first photo (grid, boxes); list the others in order as `"more": ["./assets/artworks/<name>-2.jpg", …]`. The single view shows a row of small photos under the image that picks the photo shown; the arrows still go to the next work. For a work with `archiveId` the Archive sets these.
 - **Edit a title or details:** change `src/works.json`, push. A work with `archiveId` takes its title, year and details from the private Archive: change them there, in Edit (a direct change here is replaced within the hour).
 - **Reorder:** the order on the site is the order in `src/works.json`.
 - **Remove a work:** delete its entry and its image files (if no other work uses them), push.

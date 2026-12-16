@@ -15,10 +15,8 @@ manifest = {}
 sizes = {}  # original pixel size of each image, for the proportional boxes under artworks
 works = json.loads((root / 'src/works.json').read_text())
 works.append(json.loads((root / 'src/home.json').read_text()))  # home page image
-for work in works:
-    image = work.get('image')
-    if not image:
-        continue
+images = [image for work in works for image in [work.get('image'), *work.get('more', [])] if image]  # "more": further photos of a work
+for image in images:
     source = root / image.removeprefix('./')
     with Image.open(source) as original:
         icc = original.info.get('icc_profile')

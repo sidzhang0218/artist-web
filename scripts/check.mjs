@@ -9,7 +9,7 @@ for (const work of works) {
   assert.ok(['painting', 'sculpture', 'videophotography'].includes(work.category), 'Unknown category: ' + link);
   assert.ok(!links.has(link), 'Duplicate link: ' + link);
   links.add(link);
-  if (!work.youtubeId) assert.ok(/^\.\/assets\/artworks\//.test(work.image) && existsSync('dist/' + work.image.slice(2)), 'Missing image: ' + link);
+  if (!work.youtubeId) for (const image of [work.image, ...(work.more ?? [])]) assert.ok(/^\.\/assets\/artworks\//.test(image) && existsSync('dist/' + image.slice(2)), 'Missing image: ' + link);
 }
 // Everything in this repository is public, linked or not: keep private Archive material, exports and secrets out.
 const files = execFileSync('git', ['ls-files', '-z'], {encoding: 'utf8'}).split('\0').filter(Boolean);

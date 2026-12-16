@@ -368,6 +368,16 @@ viewer.addEventListener('click', event => {
     event.stopImmediatePropagation();
   }
 },true);
+// A work with several photos: the small photos under the image pick the one shown; the arrows still go to the next work.
+for (const row of document.querySelectorAll('.photos')) row.addEventListener('click', event => {
+  const button = event.target.closest('button');
+  if (!button || button.hasAttribute('aria-current')) return;
+  for (const other of row.children) other.removeAttribute('aria-current');
+  button.setAttribute('aria-current', 'true');
+  const image = row.closest('.slide').querySelector('.image-stage img');
+  if (button.dataset.srcset) image.srcset = button.dataset.srcset; else image.removeAttribute('srcset');
+  image.src = button.dataset.src;
+});
 changeCategory();
 document.querySelector('#year').textContent = new Date().getFullYear();
 
