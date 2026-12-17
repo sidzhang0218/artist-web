@@ -202,7 +202,7 @@ for (const item of gridItems) item.addEventListener('click', event => {
 });
 // Desktop: the mouse wheel and a click-drag scroll the strip sideways (trackpads do natively).
 thumbStrip.addEventListener('wheel', event => {
-  if (Math.abs(event.deltaX) > Math.abs(event.deltaY)) return;
+  if (event.ctrlKey || Math.abs(event.deltaX) > Math.abs(event.deltaY)) return; // ctrlKey: trackpad pinch or Ctrl+wheel zooms the page
   event.preventDefault();
   thumbStrip.scrollLeft += event.deltaY;
 }, {passive: false});
@@ -315,8 +315,11 @@ function suppressSwipeClick() {
   clearTimeout(swipeTimer);
   swipeTimer = setTimeout(() => { swipeClickSuppressed = false; }, 300);
 }
+// When the page is pinch-zoomed, one finger pans the page instead of swiping to the next work.
+const pageZoomed = () => (window.visualViewport?.scale ?? 1) > 1.01;
+window.visualViewport?.addEventListener('resize', () => document.documentElement.classList.toggle('page-zoomed', pageZoomed()));
 viewer.addEventListener('touchstart', event => {
-  if (event.touches.length !== 1 || gridMode || event.target.closest('.gallery-controls, .view-toggle')) {
+  if (event.touches.length !== 1 || gridMode || pageZoomed() || event.target.closest('.gallery-controls, .view-toggle')) {
     if (drag) clearDrag();
     return;
   }
