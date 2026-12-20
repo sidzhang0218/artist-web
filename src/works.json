@@ -1,6 +1,33 @@
 [
   {
     "category": "painting",
+    "slug": "xiaojun",
+    "title": "Untitled (Xiaojun)",
+    "year": "2026",
+    "image": "./assets/artworks/xiaojun-8e5a95a5.jpg",
+    "details": "Acrylic on canvas · 65 × 72 inches",
+    "archiveId": "8e5a95a5e61aba22741e6e7a55edd682"
+  },
+  {
+    "category": "painting",
+    "slug": "9107-gg",
+    "title": "Untitled (9107 GG)",
+    "year": "2026",
+    "image": "./assets/artworks/9107-gg-a136cf15.jpg",
+    "details": "Acrylic on canvas · 65 × 81 inches",
+    "archiveId": "a136cf15c448da1543de2d93fe152177"
+  },
+  {
+    "category": "painting",
+    "slug": "lying-on-the-bed",
+    "title": "Lying on the bed",
+    "year": "2026",
+    "image": "./assets/artworks/lying-on-the-bed-ed609fee.jpg",
+    "details": "Acrylic on canvas · 65 × 83.5 inches",
+    "archiveId": "ed609feead5ca8b59fb0e74079fd937f"
+  },
+  {
+    "category": "painting",
     "slug": "studio-506",
     "title": "Studio 506",
     "year": "2026",
@@ -28,33 +55,6 @@
   },
   {
     "category": "painting",
-    "slug": "9107-gg",
-    "title": "Untitled (9107 GG)",
-    "year": "2026",
-    "image": "./assets/artworks/9107-gg-a136cf15.jpg",
-    "details": "Acrylic on canvas · 65 × 81 inches",
-    "archiveId": "a136cf15c448da1543de2d93fe152177"
-  },
-  {
-    "category": "painting",
-    "slug": "xiaojun",
-    "title": "Untitled (Xiaojun)",
-    "year": "2026",
-    "image": "./assets/artworks/xiaojun-8e5a95a5.jpg",
-    "details": "Acrylic on canvas · 65 × 72 inches",
-    "archiveId": "8e5a95a5e61aba22741e6e7a55edd682"
-  },
-  {
-    "category": "painting",
-    "slug": "lying-on-the-bed",
-    "title": "Lying on the bed",
-    "year": "2026",
-    "image": "./assets/artworks/lying-on-the-bed-ed609fee.jpg",
-    "details": "Acrylic on canvas · 65 × 83.5 inches",
-    "archiveId": "ed609feead5ca8b59fb0e74079fd937f"
-  },
-  {
-    "category": "painting",
     "slug": "town-painting-2",
     "title": "Untitled (Town Painting #2)",
     "year": "2025",
@@ -73,15 +73,6 @@
   },
   {
     "category": "painting",
-    "slug": "untitled-2025",
-    "title": "Untitled",
-    "year": "2025",
-    "image": "./assets/artworks/portfolio-16.jpeg",
-    "details": "Acrylic on canvas · 65 × 93 inches",
-    "archiveId": "e6a76d916e4085fb8772ebbfe60924ef"
-  },
-  {
-    "category": "painting",
     "slug": "to-bonnard",
     "title": "To Bonnard",
     "year": "2025",
@@ -91,21 +82,12 @@
   },
   {
     "category": "painting",
-    "slug": "history-class",
-    "title": "Untitled (History Class)",
-    "year": "2024",
-    "image": "./assets/artworks/portfolio-11.jpeg",
-    "details": "Acrylic on canvas · 73 × 92 inches",
-    "archiveId": "4ee718b9dbae42f3c6f402e84eb6eae8"
-  },
-  {
-    "category": "painting",
-    "slug": "slip",
-    "title": "Untitled (Slip)",
-    "year": "2024",
-    "image": "./assets/artworks/portfolio-10.jpeg",
-    "details": "Acrylic on canvas · 65 × 72.5 inches",
-    "archiveId": "743a116f80ba45c9221f0c42c182ff5e"
+    "slug": "untitled-2025",
+    "title": "Untitled",
+    "year": "2025",
+    "image": "./assets/artworks/portfolio-16.jpeg",
+    "details": "Acrylic on canvas · 65 × 93 inches",
+    "archiveId": "e6a76d916e4085fb8772ebbfe60924ef"
   },
   {
     "category": "painting",
@@ -118,21 +100,21 @@
   },
   {
     "category": "painting",
-    "slug": "noir-63x79",
-    "title": "Untitled (Noir)",
-    "year": "2023",
-    "image": "./assets/artworks/portfolio-08.jpeg",
-    "details": "Acrylic on canvas · 65 × 82 inches",
-    "archiveId": "74802292e893bd833a7b5b8a2bed1019"
+    "slug": "slip",
+    "title": "Untitled (Slip)",
+    "year": "2024",
+    "image": "./assets/artworks/portfolio-10.jpeg",
+    "details": "Acrylic on canvas · 65 × 72.5 inches",
+    "archiveId": "743a116f80ba45c9221f0c42c182ff5e"
   },
   {
     "category": "painting",
-    "slug": "noir-63x71",
-    "title": "Untitled (Noir)",
-    "year": "2023",
-    "image": "./assets/artworks/portfolio-07.jpeg",
-    "details": "Acrylic on canvas · 65 × 71 inches",
-    "archiveId": "a69a4b2ec7b413cf8e82e1c523db3c0a"
+    "slug": "history-class",
+    "title": "Untitled (History Class)",
+    "year": "2024",
+    "image": "./assets/artworks/portfolio-11.jpeg",
+    "details": "Acrylic on canvas · 73 × 92 inches",
+    "archiveId": "4ee718b9dbae42f3c6f402e84eb6eae8"
   },
   {
     "category": "painting",
@@ -145,21 +127,30 @@
   },
   {
     "category": "painting",
+    "slug": "noir-63x71",
+    "title": "Untitled (Noir)",
+    "year": "2023",
+    "image": "./assets/artworks/portfolio-07.jpeg",
+    "details": "Acrylic on canvas · 65 × 71 inches",
+    "archiveId": "a69a4b2ec7b413cf8e82e1c523db3c0a"
+  },
+  {
+    "category": "painting",
+    "slug": "noir-63x79",
+    "title": "Untitled (Noir)",
+    "year": "2023",
+    "image": "./assets/artworks/portfolio-08.jpeg",
+    "details": "Acrylic on canvas · 65 × 82 inches",
+    "archiveId": "74802292e893bd833a7b5b8a2bed1019"
+  },
+  {
+    "category": "painting",
     "slug": "wish",
     "title": "Wish",
     "year": "2023",
     "image": "./assets/artworks/portfolio-01.jpeg",
     "details": "Acrylic on canvas · 65 × 84 inches",
     "archiveId": "50a249d2a2372403b69568f3cf7eceb3"
-  },
-  {
-    "category": "sculpture",
-    "slug": "untitled-2026-02",
-    "title": "Untitled (Light life)",
-    "year": "2026",
-    "image": "./assets/artworks/2026-02.jpeg",
-    "details": "Drying rack, plastic sheeting, kitchen towel, Evian water bottle",
-    "archiveId": "f8a306af444f5bf3a51014d623294587"
   },
   {
     "category": "sculpture",
@@ -172,21 +163,12 @@
   },
   {
     "category": "sculpture",
-    "slug": "slash",
-    "title": "Slash",
-    "year": "2025",
-    "image": "./assets/artworks/slash-c51b0407.png",
-    "details": "Diet Coke, Evian water bottles, sex toys, Calvin Klein clothes",
-    "archiveId": "2337153f51effd83ca9ff1dfbb4239a1"
-  },
-  {
-    "category": "sculpture",
-    "slug": "untitled-2025",
-    "title": "Untitled",
-    "year": "2025",
-    "image": "./assets/artworks/portfolio-25.jpeg",
-    "details": "Wire, flags, whip",
-    "archiveId": "5c295c080400ffb356a434fd9778d69c"
+    "slug": "untitled-2026-02",
+    "title": "Untitled (Light life)",
+    "year": "2026",
+    "image": "./assets/artworks/2026-02.jpeg",
+    "details": "Drying rack, plastic sheeting, kitchen towel, Evian water bottle",
+    "archiveId": "f8a306af444f5bf3a51014d623294587"
   },
   {
     "category": "sculpture",
@@ -199,12 +181,21 @@
   },
   {
     "category": "sculpture",
-    "slug": "boys-and-girls",
-    "title": "Boys and Girls",
-    "year": "2024",
-    "image": "./assets/artworks/portfolio-23.jpeg",
-    "details": "Diapers, Evian water bottles",
-    "archiveId": "4ba8b3359c36b7a8d57cb7b971b5baf9"
+    "slug": "untitled-2025",
+    "title": "Untitled",
+    "year": "2025",
+    "image": "./assets/artworks/portfolio-25.jpeg",
+    "details": "Wire, flags, whip",
+    "archiveId": "5c295c080400ffb356a434fd9778d69c"
+  },
+  {
+    "category": "sculpture",
+    "slug": "slash",
+    "title": "Slash",
+    "year": "2025",
+    "image": "./assets/artworks/slash-c51b0407.png",
+    "details": "Diet Coke, Evian water bottles, sex toys, Calvin Klein clothes",
+    "archiveId": "2337153f51effd83ca9ff1dfbb4239a1"
   },
   {
     "category": "sculpture",
@@ -214,6 +205,15 @@
     "image": "./assets/artworks/portfolio-22.jpeg",
     "details": "Nylon, clips, towel, napkin",
     "archiveId": "c8b2c63e37562e294afcf75fb91ea21f"
+  },
+  {
+    "category": "sculpture",
+    "slug": "boys-and-girls",
+    "title": "Boys and Girls",
+    "year": "2024",
+    "image": "./assets/artworks/portfolio-23.jpeg",
+    "details": "Diapers, Evian water bottles",
+    "archiveId": "4ba8b3359c36b7a8d57cb7b971b5baf9"
   },
   {
     "category": "videophotography",
