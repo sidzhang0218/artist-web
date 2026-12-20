@@ -14,7 +14,7 @@ Public portfolio of the artist Sid Zhang. GitHub `main` is the source of truth: 
 - **Edit a title or details:** change `src/works.json`, push. A work with `archiveId` takes its title, year and details from the private Archive: change them there, in Edit (a direct change here is replaced within the hour).
 - **Reorder:** the order on the site is the order in `src/works.json`.
 - **Remove a work:** delete its entry and its image files (if no other work uses them), push.
-- **Change the home image:** `src/home.json` (image in `assets/home/`).
+- **Change the home image:** `src/home.json` (image in `assets/home/`). On phones it sits a little above the middle of the space under the header (2 parts above, 3 below).
 
 ## Files
 - `src/works.json` artwork data (`archiveId` links a work to the Archive; keep it); `src/index.template.html` page shell. `index.html` and the web copies in `assets/artworks/web/` are generated (not tracked): GitHub runs `scripts/make-webp.py` (web copies, sizes; it keeps earlier copies in its cache and redoes only originals whose content changed) and `npm run build` on every publish, so replacing an image file is enough. To preview locally: `python3 scripts/make-webp.py` (needs Pillow), then `npm run dev`.

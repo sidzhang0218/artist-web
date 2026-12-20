@@ -46,7 +46,8 @@ footer{max-width:1600px;display:flex;align-items:center;justify-content:space-be
 .slides{touch-action:pan-y pinch-zoom}.page-zoomed :is(.slides,.image-stage,.side-nav){touch-action:auto}
 .is-home{display:flex;flex-direction:column;min-height:100dvh}.is-home>.site-header,.is-home>footer{width:100%}.is-home #viewer{display:none}.is-home footer{margin-top:auto}
 .home-figure{display:none;margin:22px auto 0;width:fit-content;max-width:min(900px,calc(100% - 180px))}.is-home .home-figure{display:block}.home-figure img{display:block;max-width:100%;max-height:clamp(340px,61vh,690px);width:auto;height:auto}.home-figure figcaption{margin-top:25px;font-size:14px;font-weight:600;line-height:1.6;color:#777;text-align:center}.home-figure cite{font-style:normal}
-@media(max-width:650px){.home-figure{max-width:88%;margin-top:8px}.home-figure img{max-height:clamp(260px,51vh,520px)}.home-figure figcaption{margin-top:20px;font-size:12.25px}}
+/* Phones: the home image sits a little above the middle of the space under the header (2 parts above, 3 below). */
+@media(max-width:650px){.home-figure{max-width:88%;margin-top:8px}.is-home .home-figure{display:flex;flex:1 0 auto;flex-direction:column;align-items:center}.is-home .home-figure::before{content:"";flex:2 1 0}.is-home .home-figure::after{content:"";flex:3 1 0}.home-figure img{max-height:clamp(260px,51vh,520px)}.home-figure figcaption{margin-top:20px;font-size:12.25px}}
 /* Box navigation: one small grey box per work, in the artwork's proportions (--r = width/height).
    The current work is dark and centred under the artwork. */
 .thumb{--h:12px;position:relative;flex:none;display:block;width:calc(var(--h) * var(--r,1.33) + 8px);height:32px;padding:0 4px;border:0;background:none;cursor:pointer}.thumb[hidden]{display:none}
