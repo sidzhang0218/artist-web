@@ -28,6 +28,33 @@
   },
   {
     "category": "painting",
+    "slug": "9107-gg",
+    "title": "Untitled (9107 GG)",
+    "year": "2026",
+    "image": "./assets/artworks/9107-gg-a136cf15.jpg",
+    "details": "Acrylic on canvas · 65 × 81 inches",
+    "archiveId": "a136cf15c448da1543de2d93fe152177"
+  },
+  {
+    "category": "painting",
+    "slug": "xiaojun",
+    "title": "Untitled (Xiaojun)",
+    "year": "2026",
+    "image": "./assets/artworks/xiaojun-8e5a95a5.jpg",
+    "details": "Acrylic on canvas · 65 × 72 inches",
+    "archiveId": "8e5a95a5e61aba22741e6e7a55edd682"
+  },
+  {
+    "category": "painting",
+    "slug": "lying-on-the-bed",
+    "title": "Lying on the bed",
+    "year": "2026",
+    "image": "./assets/artworks/lying-on-the-bed-ed609fee.jpg",
+    "details": "Acrylic on canvas · 65 × 83.5 inches",
+    "archiveId": "ed609feead5ca8b59fb0e74079fd937f"
+  },
+  {
+    "category": "painting",
     "slug": "town-painting-2",
     "title": "Untitled (Town Painting #2)",
     "year": "2025",
@@ -43,15 +70,6 @@
     "image": "./assets/artworks/portfolio-18.jpeg",
     "details": "Acrylic on canvas · 65 × 80.5 inches",
     "archiveId": "d8b69f86821858eed915431167d5904e"
-  },
-  {
-    "category": "painting",
-    "slug": "to-bonnard",
-    "title": "To Bonnard",
-    "year": "2025",
-    "image": "./assets/artworks/portfolio-17.jpeg",
-    "details": "Acrylic on canvas · 65 × 79 inches",
-    "archiveId": "c63d2fcfb1c4244e8473a5f478c2716e"
   },
   {
     "category": "painting",
