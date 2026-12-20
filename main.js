@@ -169,6 +169,19 @@ function updateThumbs(animate = false) {
 // Choosing a work in the grid opens it in the single view.
 const gridItems = [...document.querySelectorAll('.grid-item')];
 const viewToggle = document.querySelector('.view-toggle');
+// Menu: the three lines show the category links. Choosing one, Escape or a click elsewhere closes it.
+const siteHeader = document.querySelector('.site-header'), menuToggle = document.querySelector('.menu-toggle');
+function setMenu(open) {
+  siteHeader.classList.toggle('menu-open', open);
+  menuToggle.setAttribute('aria-expanded', String(open));
+  menuToggle.setAttribute('aria-label', open ? 'Close menu' : 'Menu');
+}
+menuToggle.addEventListener('click', () => setMenu(!siteHeader.classList.contains('menu-open')));
+siteHeader.querySelectorAll('nav a').forEach(link => link.addEventListener('click', () => setMenu(false)));
+document.addEventListener('click', event => { if (siteHeader.classList.contains('menu-open') && !event.target.closest('.header-menu')) setMenu(false); });
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && siteHeader.classList.contains('menu-open')) { setMenu(false); menuToggle.focus(); }
+});
 let gridMode = false;
 history.scrollRestoration = 'manual';
 function setView(grid) {
