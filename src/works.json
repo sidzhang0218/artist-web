@@ -82,6 +82,15 @@
   },
   {
     "category": "painting",
+    "slug": "to-bonnard",
+    "title": "To Bonnard",
+    "year": "2025",
+    "image": "./assets/artworks/to-bonnard-c63d2fcf.jpg",
+    "details": "Acrylic on canvas · 65 × 79 inches",
+    "archiveId": "c63d2fcfb1c4244e8473a5f478c2716e"
+  },
+  {
+    "category": "painting",
     "slug": "history-class",
     "title": "Untitled (History Class)",
     "year": "2024",
