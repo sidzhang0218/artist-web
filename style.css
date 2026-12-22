@@ -24,9 +24,6 @@ footer{max-width:1600px;display:flex;align-items:center;justify-content:space-be
 
 @media(max-width:650px){.selection-label{font-size:14px}.video-source{font-size:12.25px}}
 
-/* Phones: one row at full size that scrolls sideways to the screen edge, fading out on the right to show there is more. */
-@media(max-width:650px){.header-menu{width:100%;min-width:0}}
-
 /* Keep outgoing artwork beside the incoming slide during navigation. */
 .slides.is-sliding{position:relative;overflow:hidden}
 .slide.is-leaving{position:absolute;top:0;left:0;width:100%;pointer-events:none}
@@ -101,7 +98,7 @@ footer{max-width:1600px;display:flex;align-items:center;justify-content:space-be
 @media(min-width:651px){.slide.has-photos .image-stage{height:calc(clamp(260px,calc(100dvh - 396px),690px) - 58px)
 }
 }
-/* Menu on phones: the three lines (top right) show the category links, which slide in from the right one after another; the lines turn into a cross. Computers show the links in a row, without the lines. */
+/* Menu on phones: the three lines (top right) show the category links, which slide in from the right one after another; the lines turn into a cross. The panel's overflow:hidden keeps the waiting links from widening the page. Computers show the links in a row, without the lines. */
 .menu-toggle{display:none}
 @media(max-width:650px){
 .menu-toggle{display:block;position:relative;flex:none;width:40px;height:32px;margin:0 -9px 0 -6px;padding:0;border:0;background:none;color:#1c1c1c;cursor:pointer}
@@ -113,5 +110,5 @@ footer{max-width:1600px;display:flex;align-items:center;justify-content:space-be
 .menu-open nav a:nth-last-child(2){--d:.06s}.menu-open nav a:nth-last-child(3){--d:.12s}.menu-open nav a:nth-last-child(4){--d:.18s}
 @media(prefers-reduced-motion:reduce){.site-header nav a,.menu-open nav a,.menu-toggle svg{transition:none}}
 .header-menu{width:auto;gap:0}.menu-toggle{position:absolute;top:30px;right:calc(6% - 9px);margin:0}.view-toggle{right:calc(6% + 40px)}
-.site-header nav{position:absolute;z-index:10;left:0;right:0;top:calc(100% - 12px);width:auto;flex-direction:column;align-items:flex-end;gap:16px;padding:14px 6% 22px;background:#fff;border-bottom:1px solid #ececec;visibility:hidden;opacity:0;transition:opacity .2s ease,visibility 0s .3s}
+.site-header nav{position:absolute;z-index:10;left:0;right:0;top:calc(100% - 12px);width:auto;flex-direction:column;align-items:flex-end;gap:16px;padding:14px 6% 22px;overflow:hidden;background:#fff;border-bottom:1px solid #ececec;visibility:hidden;opacity:0;transition:opacity .2s ease,visibility 0s .3s}
 .menu-open nav{visibility:visible;opacity:1;transition:opacity .2s ease}.site-header nav a{padding:0;font-size:15px}}
